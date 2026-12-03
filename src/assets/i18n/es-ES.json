@@ -66,7 +66,7 @@
     },
     "CTA_CONTACT": "Iniciar Conversación",
     "CODE_WINDOW_ARIA": "Fragmento de configuración TypeScript del perfil de Nomacoda: desarrollador front-end Angular, automatizaciones n8n y tutorías DAW/DAM",
-    "CODE_HINT_STACK": "Angular 21 · Sanity · Supabase · Hugo",
+    "CODE_HINT_STACK": "Angular 22 · Sanity · Supabase · Hugo",
     "CODE_HINT_AUTOMATION": "n8n: workflows que ahorran horas cada semana",
     "CODE_HINT_TUTORING": "Tutorías para aprobar el fin de ciclo DAW/DAM",
     "CODE_HINT_STATUS": "Disponible para proyectos y mentoría",
@@ -107,7 +107,7 @@
         "DESCRIPTION": "Ahorra costes y mejora tu web migrándola a Angular y Sanity.io.",
         "BULLET_1": "Migro tu web actual sin perder contenido ni SEO",
         "BULLET_2": "Contenido editable desde Sanity, sin tocar código",
-        "BULLET_3": "Front-end Angular 21 rápido, con documentación y sin cajas negras",
+        "BULLET_3": "Front-end Angular 22 rápido, con documentación y sin cajas negras",
         "STAT_LABEL": "Webs entregadas"
       },
       "N8N_FLOWS": {
@@ -190,10 +190,9 @@
     "VIEW_PROJECT": "Ver proyecto {{name}}"
   },
   "CONTACT": {
-    "NOW_WE_KNOW": "Ahora que ya me conoces...",
-    "TALK": "¿Hablamos?",
+    "TITLE": "Contacto",
     "GO_TO_REVIEWS": "Ir a reseñas",
-    "DESCRIPTION": "Cuéntame sobre tu proyecto, desafíos con Angular o N8N, o tus necesidades de mentoría técnica. Estaré encantado de responderte.",
+    "DESCRIPTION": "¿Tienes un proyecto, un reto con Angular o N8N, o necesitas mentoría técnica? Cuéntame qué necesitas y lo convertimos en una solución con sentido.",
     "FORM_NAME": "Nombre",
     "FORM_EMAIL": "Correo electrónico",
     "FORM_MESSAGE": "Mensaje",

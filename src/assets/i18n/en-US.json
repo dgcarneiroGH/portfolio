@@ -66,7 +66,7 @@
     },
     "CTA_CONTACT": "Start a Conversation",
     "CODE_WINDOW_ARIA": "TypeScript configuration snippet from Nomacoda's profile: front-end Angular developer, n8n automations and DAW/DAM tutoring",
-    "CODE_HINT_STACK": "Angular 21 · Sanity · Supabase · Hugo",
+    "CODE_HINT_STACK": "Angular 22 · Sanity · Supabase · Hugo",
     "CODE_HINT_AUTOMATION": "n8n: workflows that save hours every week",
     "CODE_HINT_TUTORING": "Tutoring to pass your DAW/DAM final project",
     "CODE_HINT_STATUS": "Available for projects and mentoring",
@@ -92,7 +92,7 @@
       "SPEED_DESC": "They schedule you for the following week. I respond within hours.",
       "RESULTS_DESC": "They sell you empty promises in a PowerPoint deck. I deliver actual code and tangible results.",
       "ACCESS_DESC": "With them, you deal with account managers and intermediaries. With me, you speak directly to the person doing the work.",
-      "PRICE_DESC": "With an agency, you’re paying for office space and multiple layers of staff salaries. With me, you pay solely for the hours I spend on your project.",
+      "PRICE_DESC": "With an agency, you're paying for office space and multiple layers of staff salaries. With me, you pay solely for the hours I spend on your project.",
       "GUIDANCE_DESC": "They send you an automated PDF when the project ends. I review progress with you every single week."
     }
   },
@@ -107,7 +107,7 @@
         "DESCRIPTION": "Save costs and improve your website by migrating it to Angular and Sanity.io.",
         "BULLET_1": "I migrate your current site without losing content or SEO",
         "BULLET_2": "Content editable from Sanity, no code needed",
-        "BULLET_3": "Fast Angular 21 front-end, with documentation and no black boxes",
+        "BULLET_3": "Fast Angular 22 front-end, with documentation and no black boxes",
         "STAT_LABEL": "Websites delivered"
       },
       "N8N_FLOWS": {
@@ -190,10 +190,9 @@
     "VIEW_PROJECT": "View project {{name}}"
   },
   "CONTACT": {
-    "NOW_WE_KNOW": "Now that you know me...",
-    "TALK": "Shall we talk?",
+    "TITLE": "Contact",
     "GO_TO_REVIEWS": "Go to reviews",
-    "DESCRIPTION": "Tell me about your project, Angular or N8N challenges, or your technical mentoring needs. I'll be happy to get back to you.",
+    "DESCRIPTION": "Have a project, an Angular or N8N challenge, or need technical mentoring? Tell me what you need and we'll turn it into a solution that makes sense.",
     "FORM_NAME": "Name",
     "FORM_EMAIL": "Email",
     "FORM_MESSAGE": "Message",
@@ -357,7 +356,7 @@
         "CTA": "Next node"
       },
       "OBJECTIVE": {
-        "TITLE": "What would you like to do with the time I’m going to give back to you?",
+        "TITLE": "What would you like to do with the time I'm going to give back to you?",
         "DESCRIPTION": "The purpose of automation is to delegate mechanical tasks to a machine, so that you can remain focused on what truly drives you.",
         "LABEL": "What you would do with the time you get back",
         "PLACEHOLDER": "E.g.: Closing more sales deals, scaling product strategy, making music, or simply resting on Fridays without putting out manual fires...",
