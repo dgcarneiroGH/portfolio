@@ -121,9 +121,10 @@ describe('DifferentiationRadarComponent', () => {
     const el = element();
 
     expect(el.querySelector('.radar-title')).toBeTruthy();
-    expect(el.querySelector('.radar-title-highlight'))
-      .withContext('parte resaltada del título ("Dónde")')
+    expect(el.querySelector('.radar-title app-highlight-text'))
+      .withContext('título pintado con el componente compartido de resaltado')
       .toBeTruthy();
+    expect(el.querySelector('.radar-title-highlight')).toBe(null);
     expect(el.querySelector('.radar-subtitle')).toBeTruthy();
     expect(el.querySelectorAll('.radar-legend-item').length).toBe(2);
     expect(el.querySelector('.radar-footnote')).toBeTruthy();

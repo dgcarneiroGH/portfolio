@@ -46,6 +46,13 @@ describe('HomeComponent', () => {
     expect(compiled.querySelector('button.cta--secondary')).toBe(null);
   });
 
+  it('should render the title through the shared highlight component', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(compiled.querySelector('h1.home-title app-highlight-text')).toBeTruthy();
+    expect(compiled.querySelector('.home-title-highlight')).toBe(null);
+  });
+
   it('should render the skills section', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 

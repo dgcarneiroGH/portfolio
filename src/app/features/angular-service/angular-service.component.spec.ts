@@ -10,8 +10,7 @@ import { WebMigrationWizardService } from './web-migration-wizard.service';
 // Copia exacta en español del prototipo de Figma: el spec es el archivo de
 // referencia del copy hasta que exista el subárbol WIZARD.* en es-ES.json.
 const esWizard: Record<string, string> = {
-  'WIZARD.TITLE': '¿Tu negocio necesita',
-  'WIZARD.TITLE_HIGHLIGHT': 'Angular?',
+  'WIZARD.TITLE': '¿Tu negocio necesita **Angular?**',
   'WIZARD.SUBTITLE':
     'Responde 3 preguntas en menos de 1 minuto para ver qué solución técnica se ajusta de forma óptima a tu infraestructura actual.',
   'WIZARD.STEP_COUNTER': 'Paso {{current}} / 03',
@@ -134,6 +133,9 @@ describe('AngularServiceComponent', () => {
       expect(
         el().querySelector('.wizard-title')?.textContent?.replace(/\s+/g, ' ').trim()
       ).toContain('¿Tu negocio necesita Angular?');
+      const title = el().querySelector('.wizard-title app-highlight-text');
+      expect(title?.classList.contains('highlight-text--angular')).toBe(true);
+      expect(title?.querySelector('.highlight-text__mark')?.textContent).toBe('Angular?');
       expect(activeHeading()?.textContent).toContain('¿Tu negocio tiene página web?');
       expect(options().length).toBe(2);
       expect(options()[0].textContent).toContain('Tengo un sitio web activo');

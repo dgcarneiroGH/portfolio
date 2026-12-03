@@ -1,173 +1,125 @@
 @use "src/styles/_palette" as palette;
 @use "src/styles/_fonts" as fonts;
-@use "src/styles/_glass" as glass;
-@use "src/styles/_shadows" as shadows;
-@use "src/styles/_elements" as elements;
 
+// Artículo tipo blog: una columna de lectura sobre el fondo por defecto de la
+// app (sin fondo propio), con fotos que flotan alternando lado.
 .about {
   width: 100%;
-
   padding: 6.5rem 3rem 5rem 5.5rem;
-
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2.5rem;
+  justify-content: center;
   overflow-x: hidden;
-
-  background:
-    radial-gradient(120% 90% at 50% -10%,
-      rgba(palette.$background-gradient-end, 0.55) 0%,
-      rgba(palette.$surface-brand, 0.35) 45%,
-      transparent 75%),
-    radial-gradient(90% 70% at 85% 110%,
-      rgba(palette.$azure-deep, 0.85) 0%,
-      rgba(palette.$surface-brand, 0.45) 50%,
-      transparent 80%);
 }
 
-// #region Decorative orbs
-.about-orbs {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.about-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(64px);
-
-  &--1 {
-    top: -12%;
-    left: -8%;
-    width: 30rem;
-    height: 30rem;
-    background: rgba(palette.$accent-blue, 0.16);
-  }
-
-  &--2 {
-    bottom: -18%;
-    right: -12%;
-    width: 26rem;
-    height: 26rem;
-    background: rgba(palette.$accent-cyan, 0.12);
-  }
-}
-
-// #endregion
-
-// #region Horizontal cards
-.about-grid {
-  z-index: 1;
-  width: min(76rem, 92%);
+.about-article {
+  width: min(52rem, 100%);
   display: flex;
   flex-direction: column;
   gap: 3rem;
 }
 
-.about-card {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 2.5rem;
-  min-height: 26.25rem;
-  padding: 2.5rem;
-  border: 1px solid rgba(palette.$azure-border, 0.55);
-  border-radius: 1.5rem;
-  @include glass.glass-surface(rgba(palette.$surface-brand, 0.7));
-  @include shadows.shadow-lg;
+// #region Title
+.about-title {
+  margin: 0;
+  font-family: fonts.$heading;
+  font-size: 2.25rem;
+  line-height: 1.1;
+  color: palette.$text-primary;
 }
 
-.about-card app-photo {
-  flex: 0 0 28rem;
-  max-width: 28rem;
+
+// #endregion
+
+// #region Blocks
+// flow-root contiene el float de la foto: cada bloque cierra su propio
+// contexto y la foto siguiente nunca se solapa con el texto anterior.
+.about-block {
+  display: flow-root;
 }
 
-.about-card-body {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.25rem;
+.about-figure {
+  width: 22rem;
+  max-width: 45%;
+  margin: 0.25rem 0 1rem;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 3;
+    object-fit: cover;
+    border-radius: 7rem;
+  }
+
+  &--left {
+    float: left;
+    margin-right: 2rem;
+  }
+
+  &--right {
+    float: right;
+    margin-left: 2rem;
+  }
 }
 
 // #endregion
 
-// #region Badges & text
-.about-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
+// #region Text
+.about-text {
+  margin: 0;
   color: palette.$text-primary;
-  font-family: fonts.$heading;
-  line-height: 1.4;
-  @include elements.eyebrow($font-size: 0.85rem, $weight: 700, $spacing: 0.08em);
-
-  &::before {
-    content: '';
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: palette.$accent-blue;
-    box-shadow: 0 0 8px rgba(palette.$accent-blue, 0.8);
-  }
-
-  &--amber::before {
-    background: palette.$accent-yellow;
-    box-shadow: 0 0 8px rgba(palette.$accent-yellow, 0.8);
-  }
-
-  &--neutral::before {
-    background: palette.$neutral-100;
-    box-shadow: none;
-  }
+  font-family: fonts.$body;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  text-align: left;
+  // Respeta los saltos de línea de las traducciones (\n); colapsa espacios repetidos.
+  white-space: pre-line;
 }
 
-.about-text {
-  color: palette.$text-primary;
-  font-size: 1rem;
-  line-height: 1.7;
-  text-align: justify;
+// Separación entre párrafos de un mismo bloque (traducciones multipárrafo).
+.about-text + .about-text {
+  margin-top: 1rem;
+}
+
+.about-lead {
+  font-size: 1.25rem;
+}
+
+.about-closing {
+  font-style: italic;
 }
 
 // #endregion
 
 // #region Responsive
 @media screen and (max-width: 980px) {
-  .about-grid {
-    width: min(28rem, 92%);
-    gap: 4.5rem;
-  }
-
-  .about-card {
-    flex-direction: column;
-    align-items: stretch;
-    min-height: 0;
-    gap: 1.75rem;
-  }
-
-  // la --flip (texto primero) invierte el orden en columna.
-  .about-card--flip {
-    flex-direction: column-reverse;
-  }
-
-  .about-card app-photo {
-    flex: initial;
-    max-width: none;
+  .about {
+    // El padding-left de 5.5rem reserva el hueco del rail social fijo.
+    padding: 6rem 1.5rem 4rem 5.5rem;
   }
 }
 
-@media screen and (max-width: 520px) {
-  .about-grid {
-    width: 94%;
+@media screen and (max-width: 760px) {
+  .about-article {
+    gap: 2.5rem;
   }
 
-  .about-card {
-    padding: 1.25rem;
+  // Sin espacio para rodear la foto: ancho completo sobre su párrafo.
+  .about-figure,
+  .about-figure--left,
+  .about-figure--right {
+    float: none;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 1.25rem;
+  }
+
+  .about-title {
+    font-size: 1.75rem;
+  }
+
+  .about-lead {
+    font-size: 1.125rem;
   }
 }
 

@@ -275,6 +275,14 @@ describe('BlogComponent', () => {
         fixture.nativeElement.querySelector('app-blog-filter')
       ).not.toBeNull();
     });
+
+    it('should render the hero title through the shared highlight component', () => {
+      fixture.detectChanges();
+
+      expect(
+        fixture.nativeElement.querySelector('.blog-hero__title app-highlight-text')
+      ).not.toBeNull();
+    });
   });
 
   describe('#article view (app-blog-article)', () => {

@@ -10,8 +10,7 @@ import { N8nWorkflowService } from './n8n-workflow.service';
 // Copia exacta en español del prototipo de Figma: el spec es el archivo de
 // referencia del copy del workflow n8n.
 const esN8n: Record<string, string> = {
-  'N8N_WIZARD.TITLE': 'Configura tu solución con',
-  'N8N_WIZARD.TITLE_HIGHLIGHT': 'n8n',
+  'N8N_WIZARD.TITLE': 'Configura tu solución con **n8n**',
   'N8N_WIZARD.SUBTITLE':
     'Responde a 3 preguntas en nuestro lienzo de nodos y descubre cómo recuperar horas cada semana con flujos automáticos.',
   'N8N_WIZARD.BACK': 'Atrás',
@@ -168,6 +167,9 @@ describe('N8nServiceComponent', () => {
       expect(
         el().querySelector('.n8n-title')?.textContent?.replace(/\s+/g, ' ').trim()
       ).toContain('Configura tu solución con n8n');
+      const title = el().querySelector('.n8n-title app-highlight-text');
+      expect(title?.classList.contains('highlight-text--n8n')).toBe(true);
+      expect(title?.querySelector('.highlight-text__mark')?.textContent).toBe('n8n');
       expect(el().querySelector('.n8n-intro__subtitle')?.textContent).toContain(
         'lienzo de nodos'
       );

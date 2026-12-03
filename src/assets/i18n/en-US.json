@@ -53,8 +53,7 @@
     "HELLO": "Hello, I'm Nomacoda",
     "DESCRIPTION": "Passionate about <br>Front-end development <br>and web design.",
     "NOMACODA_LOGO": "Nomacoda - Portfolio logo",
-    "TITLE": "Tired of wasting time on repetitive tasks?",
-    "TITLE_HIGHLIGHT": "Angular and N8N solutions",
+    "TITLE": "Tired of wasting time on repetitive tasks? **Angular and N8N solutions**",
     "SUBTITLE": "that give you back hours every week.",
     "PARAGRAPH": "Modern <strong><span lang=\"en\">Angular</span></strong> front-end development + <strong><span lang=\"en\">N8N</span></strong> automations for musicians and freelancers who want to focus on what truly matters.",
     "SKILLS_LABEL": "Skills",
@@ -74,8 +73,7 @@
     "CHARACTER_ALT": "Nomacoda character meditating with a laptop"
   },
   "RADAR": {
-    "TITLE_HIGHLIGHT": "Where",
-    "TITLE": " you win.",
+    "TITLE": "**Where** you win.",
     "SUBTITLE": "Differentiation radar against what you would hire if I didn't exist.",
     "LEGEND_MINE": "Me",
     "LEGEND_RIVAL": "Big consultancy",
@@ -99,8 +97,7 @@
     }
   },
   "SERVICES": {
-    "TITLE": "in three sentences.",
-    "TITLE_HIGHLIGHT": "What I do,",
+    "TITLE": "**What I do,** in three sentences.",
     "PARAGRAPH_1": "I migrate websites to Angular with Sanity. I automate with n8n whatever steals your mornings. And I coach DAW/DAM students until their internship makes it to the finish line.",
     "PARAGRAPH_2": "I work solo: you always talk to me, I analyze your case and tell you what I'd do and what it would cost. If you don't need me, I'll tell you that too.",
     "PARAGRAPH_3": "Dive into the service that fits you.",
@@ -133,19 +130,12 @@
     "CTA": "Tell me more"
   },
   "ABOUT": {
-    "ABOUT_ME": "About me",
-    "TITLE_PURPOSE": "Front-End with purpose",
-    "TITLE_SOCIAL_IMPACT": "Real social impact",
-    "TITLE_STRATEGY": "Strategy & detail",
-    "TITLE_CLIENT_PARTNER": "Client = partner",
-    "CAPTION_PROFESSIONAL": "Diego — professional side",
-    "CAPTION_REFLECTION": "Reflection mode",
-    "CAPTION_RHYTHM": "Rhythm & detail",
-    "CAPTION_TRUST": "Building trust",
-    "PARAGRAPH_INTRO": "My name is Diego. As a developer specializing in Front-End, I'm dedicated to creating digital experiences that don't just look great, but are also intuitive and perform flawlessly.",
-    "PARAGRAPH_SOCIAL_IMPACT": "Beyond technology, I am driven by projects that create a positive social impact. My greatest motivation is knowing that my code is contributing to a good cause and bringing real value to society.",
-    "PARAGRAPH_STRATEGY": "My passion for rock climbing has taught me to approach each project with patience and strategy, breaking down big challenges into manageable steps to reach the final goal. Music teaches me to focus on rhythm and detail, two keys I consider essential for creating a great user experience.",
-    "PARAGRAPH_CLIENT_PARTNER": "For me, every client is a partner. I believe in transparent communication, impeccable organization and in building a trusting relationship.",
+    "TITLE": "About **me**",
+    "PARAGRAPH_INTRO": "My name is **Diego**.\n\nAmong many other things, I have been building websites since 2020.\n\nEver since I was studying programming, what motivated me most was creating something visually appealing, not just functional. Whenever I finished a project and it ran without errors, I would stay a few extra hours until the design looked just right to me. I still keep that habit today. Even more so now, with the rise of artificial intelligence: making a website that works is easy, and making it bug-free is too. But just like in my student days, I like to put in that extra time until the result doesn't just work, but looks great, runs fast, and can be used by anyone.\n\nThat covers my professional side, though anyone who truly knows me knows I am much more than my job. Behind every screen and every website, there is someone who **wants** their work to serve a purpose. That is why I started my freelance career: to find **something beyond financial profit** in what I do. I still don't know exactly what that 'something more' is, but I have no doubt that I am on the right path.",
+    "PARAGRAPH_SOCIAL_IMPACT": "As I said, I like to feel that what I do has a purpose beyond money. Doing my small part to make the world a little better. Thinking that my code might be behind **a good cause** is what gets me out of bed motivated every day.",
+    "PARAGRAPH_HOBBY_LESSONS": "I already mentioned it, but it bears repeating: I am not just a programmer. I also love climbing. I go to the climbing gym several times a week, and if the weather allows, my friends and I head out to the mountains. Wherever it is, climbing connects me with nature, which is essential for people in my line of work who spend hours on end glued to a screen.\n\nClimbing taught me that big challenges are solved step by step, with patience, by finding the right holds and positioning my entire body. Ultimately, it's about focusing on each move rather than the summit itself.\n\nSomething that has been with me my whole life is music. I am the proud bassist and singer of a folk-rock band where we try to bring traditional lyrics (coplas) from my homeland, Galicia, back to life by giving them our own style.\n\nComposing music teaches me to be guided by intuition, to pause, step back for a moment from the task at hand, and look inward to decide the right path forward. When you are hyper-focused on a task with tunnel vision, you fail to see what is around you.",
+    "PARAGRAPH_CLIENT_PARTNER": "If you have made it this far, you probably realize that I am not interested in just being 'the IT guy'—the one who builds your website and then disappears. I want us to talk, understand the problem in depth, and arrive at the best solution together. I want to be the one who speaks plainly to you, not the one who hides behind technical jargon to sound more professional while leaving you thinking he must be smart simply because you didn't understand a word. I want to be the person you think of not only when people compliment your website, but also whenever you run into a problem.\n\n**Trust isn't asked for; it is built** just like you climb: step by step, through the small details. That is **my commitment to you**.",
+    "PARAGRAPH_OFFLINE_CLOSING": "When I turn off my computer, I look for silence and peace. A mountain, a landscape, a forgotten book, a new song to listen to, a new recipe to invent.\n\nCreativity is a core part of who I am. Those moments remind me of the 'why' behind everything I do.",
     "PHOTO_ALT_PROFESSIONAL": "Diego portrait showing his professional side",
     "PHOTO_ALT_REFLECTION": "Diego in casual setting reflecting on technology projects",
     "PHOTO_ALT_MUSIC": "Diego enjoying music and focusing on details",
@@ -196,8 +186,7 @@
     "SOLUTION_LABEL": "The solution",
     "SOLUTION_LALIGA": "CRM and web portal for commercial data management and analysis of the current status of the contracted football package for subscribed businesses. It includes dynamic visualization of key metrics and customer segmentation.",
     "SOLUTION_PORTAL_CONVOCATORIAS": "Web application that functions as an automatically generated library of Spanish grants and calls.",
-    "TITLE": "Success",
-    "TITLE_HIGHLIGHT": "cases",
+    "TITLE": "**Success** cases",
     "VIEW_PROJECT": "View project {{name}}"
   },
   "CONTACT": {
@@ -244,7 +233,7 @@
     "LOADING": "Loading articles...",
     "NO_POSTS": "No articles available",
     "RETRY": "Retry",
-    "TITLE": "Blog",
+    "TITLE": "**Blog**",
     "SUBTITLE": "Thoughts at altitude, automation with <span lang=\"en\">n8n</span>, artificial intelligence and code with direct social impact.",
     "FILTER": {
       "FILTER_GROUP": "Filter articles by category",
@@ -273,8 +262,7 @@
     "IMAGE_ALT": "Confused character indicating that the requested page was not found"
   },
   "WIZARD": {
-    "TITLE": "Does your business need",
-    "TITLE_HIGHLIGHT": "Angular?",
+    "TITLE": "Does your business need **Angular?**",
     "SUBTITLE": "Answer 3 questions in under 1 minute to see which technical solution fits your current infrastructure best.",
     "STEP_COUNTER": "Step {{current}} / 03",
     "WEB": {
@@ -346,8 +334,7 @@
     }
   },
   "N8N_WIZARD": {
-    "TITLE": "Set up your solution with",
-    "TITLE_HIGHLIGHT": "n8n",
+    "TITLE": "Set up your solution with **n8n**",
     "SUBTITLE": "Answer 3 questions on our node canvas and find out how to win hours back every week with automated workflows.",
     "BACK": "Back",
     "RESTART": "I want to talk to you about another task",

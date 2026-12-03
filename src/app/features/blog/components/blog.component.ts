@@ -23,6 +23,7 @@ import { SanityService } from './../../../core/services/sanity.service';
 import { BlogArticleComponent } from './blog-article/blog-article.component';
 import { BlogFilterComponent } from './blog-filter/blog-filter.component';
 import { PostCardComponent } from './post-card/post-card.component';
+import { HighlightTextComponent } from '../../../shared/components/highlight-text/highlight-text.component';
 
 @Component({
   selector: 'app-blog',
@@ -30,6 +31,7 @@ import { PostCardComponent } from './post-card/post-card.component';
   imports: [
     CommonModule,
     TranslateModule,
+    HighlightTextComponent,
     RouterModule,
     PostCardComponent,
     LoadingComponent,

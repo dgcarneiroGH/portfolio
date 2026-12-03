@@ -11,6 +11,7 @@ import {
 import { Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { N8nStep, N8nWorkflowService, parseHours, stepAnswered } from './n8n-workflow.service';
+import { HighlightTextComponent } from '../../../shared/components/highlight-text/highlight-text.component';
 
 /**
  * Workflow interactivo de n8n (ruta /n8n): tres tarjetas de pregunta conectadas
@@ -24,7 +25,7 @@ import { N8nStep, N8nWorkflowService, parseHours, stepAnswered } from './n8n-wor
 @Component({
   selector: 'app-n8n-service',
   standalone: true,
-  imports: [TranslateModule],
+  imports: [TranslateModule, HighlightTextComponent],
   templateUrl: './n8n-service.component.html',
   // Dos hojas por región + presupuesto: el budget anyComponentStyle (8 kB)
   // aplica por fichero (angular.json).

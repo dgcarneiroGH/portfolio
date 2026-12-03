@@ -34,7 +34,7 @@
           ></div>
 
           <header class="blog-hero">
-            <h1 class="blog-hero__title">{{ "BLOG.TITLE" | translate }}</h1>
+            <h1 class="blog-hero__title"><app-highlight-text [text]="'BLOG.TITLE' | translate" /></h1>
             <p
               class="blog-hero__subtitle"
               [innerHTML]="'BLOG.SUBTITLE' | translate"

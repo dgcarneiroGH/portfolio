@@ -1,0 +1,30 @@
+@use "src/styles/_palette" as palette;
+
+// Inline: hereda fuente, tamaño, peso y white-space del h1/h2/p padre.
+:host {
+  display: inline;
+}
+
+// Color de resaltado por defecto de toda la app.
+.highlight-text__mark {
+  color: palette.$accent-cyan;
+}
+
+// Degradados de marca: texto transparente sobre el gradiente recortado.
+// box-decoration-break: el degradado se repite si el resalte salta de línea.
+@mixin brand-gradient($from, $to) {
+  background: linear-gradient(120deg, $from, $to);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+:host(.highlight-text--angular) .highlight-text__mark {
+  @include brand-gradient(palette.$angular-magenta, palette.$angular-violet);
+}
+
+:host(.highlight-text--n8n) .highlight-text__mark {
+  @include brand-gradient(palette.$n8n-rose, palette.$n8n-pink-light);
+}

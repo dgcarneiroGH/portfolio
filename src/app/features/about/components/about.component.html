@@ -1,68 +1,38 @@
 <section class="about" aria-labelledby="about-heading">
-  <h2 id="about-heading" class="sr-only">
-    {{ "ABOUT.ABOUT_ME" | translate }}
-  </h2>
+  <article class="about-article">
+    <h2 id="about-heading" class="about-title"><app-highlight-text [text]="'ABOUT.TITLE' | translate" /></h2>
 
-  <div class="about-orbs" aria-hidden="true">
-    <span class="about-orb about-orb--1"></span>
-    <span class="about-orb about-orb--2"></span>
-  </div>
-
-  <div class="about-grid">
-    <article class="about-card">
-      <app-photo
-        imgBase="me_professional"
-        accent="blue"
-        [altText]="'ABOUT.PHOTO_ALT_PROFESSIONAL' | translate"
-        [caption]="'ABOUT.CAPTION_PROFESSIONAL' | translate"
-      />
-      <div class="about-card-body">
-        <h3 class="about-badge">{{ "ABOUT.TITLE_PURPOSE" | translate }}</h3>
-        <p class="about-text">{{ "ABOUT.PARAGRAPH_INTRO" | translate }}</p>
+    @for (block of blocks; track block.imgBase; let isFirstBlock = $first) {
+      <div class="about-block">
+        <figure
+          class="about-figure"
+          [class.about-figure--left]="block.side === 'left'"
+          [class.about-figure--right]="block.side === 'right'"
+        >
+          <img
+            [src]="'assets/images/photos/' + block.imgBase + '-480.avif'"
+            [srcset]="
+              'assets/images/photos/' + block.imgBase + '-480.avif 480w, ' +
+              'assets/images/photos/' + block.imgBase + '-960.avif 960w'
+            "
+            sizes="(max-width: 760px) 92vw, 22rem"
+            [alt]="block.altKey | translate"
+            width="480"
+            height="288"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        @for (text of block.paragraphKey | translate | paragraphs; track $index; let firstText = $first) {
+          <p class="about-text" [class.about-lead]="isFirstBlock && firstText"><app-highlight-text [text]="text" /></p>
+        }
       </div>
-    </article>
+    }
 
-    <article class="about-card about-card--flip">
-      <div class="about-card-body">
-        <h3 class="about-badge about-badge--amber">
-          {{ "ABOUT.TITLE_SOCIAL_IMPACT" | translate }}
-        </h3>
-        <p class="about-text">{{ "ABOUT.PARAGRAPH_SOCIAL_IMPACT" | translate }}</p>
-      </div>
-      <app-photo
-        imgBase="me_reflection"
-        accent="amber"
-        [altText]="'ABOUT.PHOTO_ALT_REFLECTION' | translate"
-        [caption]="'ABOUT.CAPTION_REFLECTION' | translate"
-      />
-    </article>
-
-    <article class="about-card">
-      <app-photo
-        imgBase="me_music"
-        accent="neutral"
-        [altText]="'ABOUT.PHOTO_ALT_MUSIC' | translate"
-        [caption]="'ABOUT.CAPTION_RHYTHM' | translate"
-      />
-      <div class="about-card-body">
-        <h3 class="about-badge about-badge--neutral">
-          {{ "ABOUT.TITLE_STRATEGY" | translate }}
-        </h3>
-        <p class="about-text">{{ "ABOUT.PARAGRAPH_STRATEGY" | translate }}</p>
-      </div>
-    </article>
-
-    <article class="about-card">
-      <div class="about-card-body">
-        <h3 class="about-badge">{{ "ABOUT.TITLE_CLIENT_PARTNER" | translate }}</h3>
-        <p class="about-text">{{ "ABOUT.PARAGRAPH_CLIENT_PARTNER" | translate }}</p>
-      </div>
-      <app-photo
-        imgBase="me_laugh"
-        accent="neutral"
-        [altText]="'ABOUT.PHOTO_ALT_COLLABORATION' | translate"
-        [caption]="'ABOUT.CAPTION_TRUST' | translate"
-      />
-    </article>
-  </div>
+    <div class="about-outro">
+      @for (text of closingKey | translate | paragraphs; track $index) {
+        <p class="about-text about-closing"><app-highlight-text [text]="text" /></p>
+      }
+    </div>
+  </article>
 </section>

@@ -20,12 +20,7 @@
 -->
 <section class="n8n" aria-labelledby="n8n-title">
   <header class="n8n-intro">
-    <h1 id="n8n-title" class="n8n-title">
-      {{ "N8N_WIZARD.TITLE" | translate }}
-      <span class="n8n-title__highlight">{{
-        "N8N_WIZARD.TITLE_HIGHLIGHT" | translate
-      }}</span>
-    </h1>
+    <h1 id="n8n-title" class="n8n-title"><app-highlight-text [text]="'N8N_WIZARD.TITLE' | translate" variant="n8n" /></h1>
     <p class="n8n-intro__subtitle">{{ "N8N_WIZARD.SUBTITLE" | translate }}</p>
   </header>
 

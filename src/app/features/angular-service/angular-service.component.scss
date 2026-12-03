@@ -77,16 +77,6 @@
   color: palette.$text-primary;
 }
 
-.wizard-title-highlight {
-  // Gradiente del logo Angular aplicado al texto (momento de marca de la
-  // página, a petición del usuario).
-  background: linear-gradient(120deg,
-      palette.$angular-magenta,
-      palette.$angular-violet );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 
 .wizard-intro__subtitle {
   max-width: 35rem;

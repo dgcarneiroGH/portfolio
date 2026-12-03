@@ -10,6 +10,7 @@ import {
 import { Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { WebMigrationWizardService } from './web-migration-wizard.service';
+import { HighlightTextComponent } from '../../shared/components/highlight-text/highlight-text.component';
 
 /**
  * Wizard interactivo de migración web (ruta /angular): tres preguntas que
@@ -21,7 +22,7 @@ import { WebMigrationWizardService } from './web-migration-wizard.service';
 @Component({
   selector: 'app-angular-service',
   standalone: true,
-  imports: [TranslateModule],
+  imports: [TranslateModule, HighlightTextComponent],
   templateUrl: './angular-service.component.html',
   // Dos hojas: el budget anyComponentStyle (8 kB) aplica por fichero.
   styleUrls: [

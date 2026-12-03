@@ -12,6 +12,7 @@ import {
 import { TranslateModule } from '@ngx-translate/core';
 import { DIFFERENTIATION_AXES } from './constants/differentiation-radar.constants';
 import { DifferentiationAxisId } from './interfaces/differentiation-radar.interface';
+import { HighlightTextComponent } from '../../shared/components/highlight-text/highlight-text.component';
 
 /**
  * Radar de diferenciación: bloque narrativo entre la hero y la sección de
@@ -111,7 +112,7 @@ const axisLabel = (index: number): RadarLabel => {
 @Component({
   selector: 'app-differentiation-radar',
   standalone: true,
-  imports: [TranslateModule],
+  imports: [TranslateModule, HighlightTextComponent],
   templateUrl: './differentiation-radar.component.html',
   styleUrl: './differentiation-radar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

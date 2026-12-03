@@ -1,0 +1,1 @@
+@for (seg of text() | highlight; track $index) {@if (seg.highlighted) {<span class="highlight-text__mark">{{ seg.text }}</span>} @else {{{ seg.text }}}}

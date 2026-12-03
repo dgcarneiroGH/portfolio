@@ -37,9 +37,10 @@ describe('ServicesComponent', () => {
     const el = fixture.nativeElement as HTMLElement;
 
     expect(el.querySelector('.services-title')).toBeTruthy();
-    expect(el.querySelector('.services-title-highlight'))
-      .withContext('parte resaltada del título')
+    expect(el.querySelector('.services-title app-highlight-text'))
+      .withContext('título pintado con el componente compartido de resaltado')
       .toBeTruthy();
+    expect(el.querySelector('.services-title-highlight')).toBe(null);
     expect(el.querySelectorAll('.services-paragraph').length).toBe(3);
   });
 

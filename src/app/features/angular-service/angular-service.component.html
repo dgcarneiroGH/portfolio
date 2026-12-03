@@ -10,10 +10,7 @@
 -->
 <section class="wizard" aria-labelledby="wizard-title">
   <header class="wizard-intro">
-    <h1 id="wizard-title" class="wizard-title">
-      {{ "WIZARD.TITLE" | translate }}
-      <span class="wizard-title-highlight">{{ "WIZARD.TITLE_HIGHLIGHT" | translate }}</span>
-    </h1>
+    <h1 id="wizard-title" class="wizard-title"><app-highlight-text [text]="'WIZARD.TITLE' | translate" variant="angular" /></h1>
     <p class="wizard-intro__subtitle">{{ "WIZARD.SUBTITLE" | translate }}</p>
   </header>
 

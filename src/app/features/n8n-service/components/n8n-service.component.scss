@@ -93,13 +93,6 @@
   color: palette.$text-primary;
 }
 
-.n8n-title__highlight {
-  // Gradiente de marca n8n aplicado al texto: primario → secundario oficial.
-  background: linear-gradient(120deg, palette.$n8n-rose, palette.$n8n-pink-light);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 
 .n8n-intro__subtitle {
   max-width: 35rem;

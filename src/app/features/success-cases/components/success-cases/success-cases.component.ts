@@ -8,6 +8,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { SuccessCaseComponent } from '../success-case/success-case.component';
 import { SUCCESS_CASES } from '../../constants/success-cases.constants';
 import { SuccessCase } from '../../interfaces/success-case.interface';
+import { HighlightTextComponent } from '../../../../shared/components/highlight-text/highlight-text.component';
 
 // Umbral en px a partir del cual un gesto de puntero se considera swipe.
 const SWIPE_THRESHOLD = 50;
@@ -15,7 +16,7 @@ const SWIPE_THRESHOLD = 50;
 @Component({
   selector: 'app-success-cases',
   standalone: true,
-  imports: [SuccessCaseComponent, TranslateModule],
+  imports: [SuccessCaseComponent, TranslateModule, HighlightTextComponent],
   templateUrl: './success-cases.component.html',
   styleUrl: './success-cases.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

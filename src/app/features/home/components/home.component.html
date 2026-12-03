@@ -1,10 +1,7 @@
 <section class="home">
   <div class="home-content">
     <div class="intro">
-      <h1 class="home-title">
-        {{ "HOME.TITLE" | translate }}
-        <span class="home-title-highlight">{{ "HOME.TITLE_HIGHLIGHT" | translate }}</span>
-      </h1>
+      <h1 class="home-title"><app-highlight-text [text]="'HOME.TITLE' | translate" /></h1>
       <p class="home-subtitle">{{ "HOME.SUBTITLE" | translate }}</p>
       <p
         class="home-description"

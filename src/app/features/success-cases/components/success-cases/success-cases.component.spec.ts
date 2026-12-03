@@ -13,8 +13,7 @@ const mockLoader = {
   getTranslation: () =>
     of({
       SUCCESS_CASES: {
-        TITLE: 'Casos de',
-        TITLE_HIGHLIGHT: 'éxito',
+        TITLE: 'Casos de **éxito**',
         DETAIL_TECH: 'Tecnologías',
         DETAIL_YEAR: 'Año',
         PREV_CASE: 'Caso anterior',
@@ -48,6 +47,15 @@ describe('SuccessCasesComponent', () => {
   it('should create', () => {
     fixture.detectChanges();
     expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('should render the title with "éxito" highlighted through the shared component', () => {
+    fixture.detectChanges();
+    const title = fixture.nativeElement.querySelector('.success-cases-title') as HTMLElement;
+    expect(title.textContent?.replace(/\s+/g, ' ').trim()).toBe('Casos de éxito');
+    expect(title.querySelector('app-highlight-text .highlight-text__mark')?.textContent).toBe(
+      'éxito'
+    );
   });
 
   it('should render 6 slides in the track', () => {
