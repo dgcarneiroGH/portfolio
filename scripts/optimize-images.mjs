@@ -44,11 +44,11 @@ const JOBS = [
     (base) => [
       {
         in: `src/assets/images/photos/${base}-480.jpeg`,
-        outs: [{ w: 480, out: `src/assets/images/photos/${base}-480.avif` }]
+        outs: [{ w: 480, quality: 50, out: `src/assets/images/photos/${base}-480.avif` }]
       },
       {
         in: `src/assets/images/photos/${base}-960.jpeg`,
-        outs: [{ w: 960, out: `src/assets/images/photos/${base}-960.avif` }]
+        outs: [{ w: 960, quality: 50, out: `src/assets/images/photos/${base}-960.avif` }]
       }
     ]
   )
@@ -70,13 +70,13 @@ const FLAG_JOBS = [
 
 async function run() {
   for (const job of JOBS) {
-    for (const { w, h, fit, out } of job.outs) {
+    for (const { w, h, fit, out, quality = 60 } of job.outs) {
       let pipeline = sharp(job.in);
       pipeline =
         fit === 'cover'
           ? pipeline.resize(w, h, { fit: 'cover' })
           : pipeline.resize({ width: w, withoutEnlargement: true });
-      const info = await pipeline.avif({ quality: 60 }).toFile(out);
+      const info = await pipeline.avif({ quality }).toFile(out);
       console.log(`${out}: ${info.width}x${info.height} ${Math.round(info.size / 1024)} KiB`);
     }
   }

@@ -11,22 +11,32 @@
   </div>
 
   <div class="sections-page__section">
-    <app-differentiation-radar />
+    @if (mounted() > 1) {
+      <app-differentiation-radar />
+    }
   </div>
 
   <div class="sections-page__section" id="services">
-    <app-services />
+    @if (mounted() > 2) {
+      <app-services />
+    }
   </div>
 
   <div class="sections-page__section" id="success-cases">
-    <app-success-cases />
+    @if (mounted() > 3) {
+      <app-success-cases />
+    }
   </div>
 
   <div class="sections-page__section" id="reviews">
-    <app-reviews />
+    @if (mounted() > 4) {
+      <app-reviews />
+    }
   </div>
 
   <div class="sections-page__section" id="contact">
-    <app-contact />
+    @if (mounted() > 5) {
+      <app-contact />
+    }
   </div>
 </div>

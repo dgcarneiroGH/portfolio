@@ -64,6 +64,12 @@
   content: none;
 }
 
+// Envoltorios aún sin montar: sin franjas que tapen lo que haya debajo
+.sections-page__section:empty::before,
+.sections-page__section:empty::after {
+  content: none;
+}
+
 // Costura más larga sobre las montañas de home
 #home {
   --seam-fade: 16vh;

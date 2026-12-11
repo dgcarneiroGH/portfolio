@@ -10,6 +10,28 @@
 [functions]
   node_bundler = "esbuild"
 
+# JS y CSS llevan hash en el nombre: se pueden cachear para siempre.
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Sin hash en el nombre: caché larga, pero revalidable al cabo de 30 días.
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/assets/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

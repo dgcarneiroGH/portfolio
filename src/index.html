@@ -22,13 +22,24 @@
       href="/assets/fonts/space-grotesk-700.woff2"
       crossorigin
     />
-    <link
-      rel="preload"
-      as="image"
-      href="assets/images/mountains-768.avif"
-      fetchpriority="high"
-      media="(max-width: 768px)"
-    />
+    <!--
+      Precarga del hero solo en las rutas del one-pager (en el resto sería
+      descarga desperdiciada). Mismo srcset/sizes que el <img> de home: el
+      navegador precarga justo la variante que va a usar.
+    -->
+    <script>
+      if (/^(#\/?(success-cases|reviews|contact)?)?$/.test(location.hash)) {
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.type = 'image/avif';
+        link.imageSrcset =
+          '/assets/images/mountains-768.avif 768w, /assets/images/mountains-1440.avif 1440w';
+        link.imageSizes = '100vw';
+        link.fetchPriority = 'high';
+        document.head.appendChild(link);
+      }
+    </script>
 
     <meta charset="utf-8" />
     <meta

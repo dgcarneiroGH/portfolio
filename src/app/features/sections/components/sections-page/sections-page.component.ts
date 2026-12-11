@@ -2,6 +2,8 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  InjectionToken,
+  Injector,
   afterNextRender,
   inject,
   signal
@@ -18,11 +20,35 @@ import { ServicesComponent } from '../../../services/services.component';
 import { SuccessCasesComponent } from '../../../success-cases/components/success-cases/success-cases.component';
 import { SECTIONS, SectionId, isSectionId } from '../../constants/sections.constants';
 
+/** Ejecuta `task` cuando el navegador esté libre; devuelve su cancelación. */
+export type IdleScheduler = (task: () => void) => () => void;
+
+export const IDLE_SCHEDULER = new InjectionToken<IdleScheduler>('IDLE_SCHEDULER', {
+  providedIn: 'root',
+  factory: () => (task) => {
+    // Safari no implementa requestIdleCallback.
+    if (typeof window.requestIdleCallback !== 'function') {
+      const timer = window.setTimeout(task, 50);
+      return () => window.clearTimeout(timer);
+    }
+    const handle = window.requestIdleCallback(task, { timeout: 1000 });
+    return () => window.cancelIdleCallback(handle);
+  }
+});
+
+/** Envoltorios de la plantilla (home incluida). */
+const SECTION_COUNT = 6;
+
 /**
  * Página única (one-pager) del portfolio: apila las 5 secciones en orden
  * (home → services → success-cases → reviews → contact) para poder recorrerlas
  * scrolleando. El scroll-spy (SectionsNavService) sincroniza la URL con la
  * sección visible y el navbar refleja la sección activa vía routerLinkActive.
+ *
+ * Montaje progresivo: home se pinta primero y el resto se monta de una en una
+ * en tiempos libres, para no bloquear el arranque con una sola tarea larga. Los
+ * envoltorios con id existen desde el principio. Si hay que hacer scroll a otra
+ * sección (deep link o navegación) se montan todas antes.
  *
  * Scroll a sección:
  * - Deep link / primera activación → instantáneo (el usuario pidió ese punto).
@@ -49,6 +75,13 @@ export class SectionsPageComponent {
   private readonly _nav = inject(SectionsNavService);
   private readonly _router = inject(Router);
   private readonly _destroyRef = inject(DestroyRef);
+  private readonly _injector = inject(Injector);
+  private readonly _schedule = inject(IDLE_SCHEDULER);
+
+  /** Secciones montadas, en orden de plantilla. */
+  protected readonly mounted = signal(1);
+
+  private _cancelIdle: (() => void) | null = null;
 
   /** La activación inicial (scroll desde la URL) ya se gestionó. */
   private readonly _initialized = signal(false);
@@ -65,6 +98,13 @@ export class SectionsPageComponent {
   );
 
   constructor() {
+    // Deep link: todo montado desde el primer render, para que el scroll caiga
+    // en su posición definitiva.
+    const target = this._nav.sectionFromUrl(this._router.url);
+    if (target && target !== 'home') {
+      this.mounted.set(SECTION_COUNT);
+    }
+
     afterNextRender(() => {
       // Deep link / primera activación: scroll instantáneo ANTES de observar
       // la sección. Las entregas del IntersectionObserver son asíncronas
@@ -85,6 +125,7 @@ export class SectionsPageComponent {
       }
 
       this._initialized.set(true);
+      this._mountNextWhenIdle();
     });
 
     // NavigationEnd + NavigationSkipped (clic en el enlace de la sección
@@ -107,7 +148,10 @@ export class SectionsPageComponent {
         this._popstatePending = true;
       });
 
-    this._destroyRef.onDestroy(() => this._observer.disconnect());
+    this._destroyRef.onDestroy(() => {
+      this._observer.disconnect();
+      this._cancelIdle?.();
+    });
   }
 
   private _onNavigationSettled(event: NavigationEnd | NavigationSkipped): void {
@@ -131,7 +175,27 @@ export class SectionsPageComponent {
     this._popstatePending = false;
 
     this._nav.setActiveFromUrl(this._router.url);
-    this._nav.scrollTo(section, behavior);
+
+    if (section === 'home' || this.mounted() === SECTION_COUNT) {
+      this._nav.scrollTo(section, behavior);
+      return;
+    }
+
+    this.mounted.set(SECTION_COUNT);
+    afterNextRender(() => this._nav.scrollTo(section, behavior), {
+      injector: this._injector
+    });
+  }
+
+  private _mountNextWhenIdle(): void {
+    if (this.mounted() >= SECTION_COUNT) {
+      return;
+    }
+
+    this._cancelIdle = this._schedule(() => {
+      this.mounted.update((count) => Math.min(count + 1, SECTION_COUNT));
+      this._mountNextWhenIdle();
+    });
   }
 
   private _onIntersection(entries: IntersectionObserverEntry[]): void {

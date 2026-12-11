@@ -4,7 +4,11 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, Routes, provideRouter } from '@angular/router';
 import { SECTIONS } from '../../constants/sections.constants';
 import { SectionsNavService } from '../../../../core/services/sections-nav.service';
-import { SectionsPageComponent } from './sections-page.component';
+import {
+  IDLE_SCHEDULER,
+  IdleScheduler,
+  SectionsPageComponent
+} from './sections-page.component';
 
 /**
  * Stubs de los 6 componentes apilados (el radar de diferenciación y services
@@ -88,6 +92,9 @@ describe('SectionsPageComponent', () => {
   let fixture: ComponentFixture<SectionsPageComponent>;
   let router: Router;
   let originalIntersectionObserver: unknown;
+  /** Tareas de montaje en espera; con `autoMount` se ejecutan al momento. */
+  let idleTasks: (() => void)[];
+  let autoMount: boolean;
 
   /** Última instancia del IO falso creada (la del fixture bajo test). */
   function spy(): FakeIntersectionObserver {
@@ -97,9 +104,24 @@ describe('SectionsPageComponent', () => {
   }
 
   beforeEach(async () => {
+    idleTasks = [];
+    autoMount = true;
+    const scheduler: IdleScheduler = (task) => {
+      if (autoMount) {
+        task();
+      } else {
+        idleTasks.push(task);
+      }
+      return () => undefined;
+    };
+
     await TestBed.configureTestingModule({
       imports: [SectionsPageComponent],
-      providers: [provideZonelessChangeDetection(), provideRouter(TEST_ROUTES)]
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter(TEST_ROUTES),
+        { provide: IDLE_SCHEDULER, useValue: scheduler }
+      ]
     })
       .overrideComponent(SectionsPageComponent, {
         set: {
@@ -182,6 +204,63 @@ describe('SectionsPageComponent', () => {
       servicesWrapper?.previousElementSibling?.previousElementSibling?.id
     ).toBe('home');
     expect(servicesWrapper?.nextElementSibling?.id).toBe('success-cases');
+  });
+
+  describe('montaje progresivo', () => {
+    let pending: ComponentFixture<SectionsPageComponent>;
+
+    beforeEach(() => {
+      // Sin ids duplicados en el DOM de test.
+      fixture.elementRef.nativeElement.remove();
+      autoMount = false;
+      (router.navigateByUrl as jasmine.Spy).and.callThrough();
+    });
+
+    afterEach(() => pending.destroy());
+
+    async function create(): Promise<HTMLElement> {
+      pending = TestBed.createComponent(SectionsPageComponent);
+      pending.detectChanges();
+      await pending.whenStable();
+      return pending.nativeElement as HTMLElement;
+    }
+
+    it('monta solo home al arrancar y una sección más por cada tiempo libre', async () => {
+      const el = await create();
+      expect(el.querySelector('app-home')).toBeTruthy();
+      expect(el.querySelector('app-differentiation-radar')).toBeNull();
+      expect(el.querySelectorAll('.sections-page__section').length).toBe(6);
+
+      idleTasks.shift()!();
+      await pending.whenStable();
+      expect(el.querySelector('app-differentiation-radar')).toBeTruthy();
+      expect(el.querySelector('app-services')).toBeNull();
+
+      while (idleTasks.length) {
+        idleTasks.shift()!();
+      }
+      await pending.whenStable();
+      expect(el.querySelector('app-contact')).toBeTruthy();
+    });
+
+    it('monta todo antes de hacer scroll si se navega a otra sección', async () => {
+      const el = await create();
+      const scrollToSpy = spyOn(TestBed.inject(SectionsNavService), 'scrollTo');
+
+      await router.navigateByUrl('/contact');
+      await pending.whenStable();
+
+      expect(el.querySelector('app-contact')).toBeTruthy();
+      expect(scrollToSpy).toHaveBeenCalledWith('contact', 'smooth');
+    });
+
+    it('con deep link monta todo en el primer render', async () => {
+      await router.navigateByUrl('/reviews');
+      const el = await create();
+
+      expect(el.querySelector('app-contact')).toBeTruthy();
+      expect(idleTasks.length).toBe(0);
+    });
   });
 
   describe('scroll-spy', () => {
