@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, Input } from '@angular/core';
-import { Router } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { SanityService } from '../../../../core/services/sanity.service';
 import { BLOG_FILTERS } from '../../constants/blog-filter.constants';
@@ -10,12 +10,11 @@ import { SanityImage } from '../../../../core/models/sanity.models';
 @Component({
   selector: 'app-post-card',
   standalone: true,
-  imports: [CommonModule, TranslateModule],
+  imports: [CommonModule, RouterLink, TranslateModule],
   templateUrl: './post-card.component.html',
   styleUrls: ['./post-card.component.scss']
 })
 export class PostCardComponent {
-  private _router = inject(Router);
   private _sanityService = inject(SanityService);
 
   @Input() title!: string;
@@ -60,10 +59,5 @@ export class PostCardComponent {
         .height(800)
         .url() ?? ''
     );
-  }
-
-  navigateToPostDetail(): void {
-    const url = '/blog/' + this.slug;
-    this._router.navigate([url]);
   }
 }

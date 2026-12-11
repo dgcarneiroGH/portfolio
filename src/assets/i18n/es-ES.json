@@ -491,5 +491,51 @@
     "N8N": "N8N",
     "TUTORING": "Tutorías",
     "NOT_FOUND": "Página no encontrada"
+  },
+  "SEO": {
+    "PORTFOLIO": {
+      "TITLE": "Nomacoda | Desarrollo Angular y automatizaciones n8n",
+      "DESCRIPTION": "Desarrollador front-end freelance: migraciones a Angular, automatizaciones n8n para músicos y autónomos y tutorías de DAW/DAM."
+    },
+    "REVIEWS": {
+      "TITLE": "Opiniones de clientes | Nomacoda",
+      "DESCRIPTION": "Desarrollador front-end freelance: migraciones a Angular, automatizaciones n8n para músicos y autónomos y tutorías de DAW/DAM."
+    },
+    "CONTACT": {
+      "TITLE": "Contacto | Nomacoda",
+      "DESCRIPTION": "Desarrollador front-end freelance: migraciones a Angular, automatizaciones n8n para músicos y autónomos y tutorías de DAW/DAM."
+    },
+    "SUCCESS_CASES": {
+      "TITLE": "Casos de éxito | Nomacoda",
+      "DESCRIPTION": "Desarrollador front-end freelance: migraciones a Angular, automatizaciones n8n para músicos y autónomos y tutorías de DAW/DAM."
+    },
+    "ABOUT": {
+      "TITLE": "Sobre mí: Diego Carneiro, desarrollador front-end | Nomacoda",
+      "DESCRIPTION": "Quién está detrás de Nomacoda: trayectoria y forma de trabajar de Diego Carneiro, desarrollador front-end freelance."
+    },
+    "ANGULAR": {
+      "TITLE": "Migración a Angular con Sanity | Nomacoda",
+      "DESCRIPTION": "Migra tu web a Angular y Sanity sin perder contenido ni SEO. Responde unas preguntas y descubre qué necesita tu proyecto."
+    },
+    "N8N": {
+      "TITLE": "Automatizaciones con n8n para autónomos | Nomacoda",
+      "DESCRIPTION": "Flujos n8n a medida para copias de seguridad, sincronizaciones y tareas repetitivas. Recupera horas cada semana."
+    },
+    "TUTORING": {
+      "TITLE": "Tutorías de DAW y DAM | Nomacoda",
+      "DESCRIPTION": "Clases particulares uno a uno para ciclos de DAW y DAM: arquitectura, código y revisión final de tu proyecto."
+    },
+    "BLOG": {
+      "TITLE": "Blog sobre Angular, n8n y desarrollo web | Nomacoda",
+      "DESCRIPTION": "Artículos sobre Angular, automatizaciones con n8n y desarrollo web consciente."
+    },
+    "BLOG_POST": {
+      "TITLE": "Artículo del blog | Nomacoda",
+      "DESCRIPTION": "Artículo del blog de Nomacoda sobre desarrollo web y automatizaciones."
+    },
+    "NOT_FOUND": {
+      "TITLE": "Página no encontrada | Nomacoda",
+      "DESCRIPTION": "La página que buscas no existe."
+    }
   }
 }

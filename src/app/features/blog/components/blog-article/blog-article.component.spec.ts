@@ -465,7 +465,7 @@ describe('BlogArticleComponent', () => {
       expect(share.getAttribute('rel')).toBe('noopener noreferrer');
       expect(share.getAttribute('href')).toBe(
         'https://www.linkedin.com/sharing/share-offsite/?url=' +
-          encodeURIComponent(`${window.location.origin}/#/blog/test-article`)
+          encodeURIComponent(`${window.location.origin}/blog/test-article`)
       );
     });
 
@@ -484,7 +484,7 @@ describe('BlogArticleComponent', () => {
 
       expect(share.getAttribute('href')).toBe(
         'https://www.linkedin.com/sharing/share-offsite/?url=' +
-          encodeURIComponent(`${window.location.origin}/#/blog/another-article`)
+          encodeURIComponent(`${window.location.origin}/blog/another-article`)
       );
     });
 

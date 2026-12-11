@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import {
   Component,
   computed,
+  effect,
   inject,
   OnDestroy,
   OnInit,
@@ -13,6 +14,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import { BodyContent } from '../../../core/models/sanity.models';
 import { LangService } from '../../../core/services/lang.service';
+import { SITE_URL, SeoService } from '../../../core/services/seo.service';
 import { LoadingComponent } from '../../../shared/components/loading/loading.component';
 import { LangTagPipe } from '../../../shared/pipes/lang-tag.pipe';
 import { PostCategoryType } from '../models/blog-filter.model';
@@ -48,6 +50,7 @@ export class BlogComponent implements OnInit, OnDestroy {
   private _langTagPipe = inject(LangTagPipe);
   private _activatedRoute = inject(ActivatedRoute);
   private _langService = inject(LangService);
+  private _seo = inject(SeoService);
   private _routeSubscription?: Subscription;
 
   private _currentSlug = signal<string | null>(null);
@@ -110,6 +113,35 @@ export class BlogComponent implements OnInit, OnDestroy {
   loading = this._sanityService.loading;
   error = this._sanityService.error;
   hasError = this._sanityService.hasError;
+
+  constructor() {
+    // El artículo llega de Sanity después de la navegación: sustituye los
+    // metadatos genéricos que fijó la TitleStrategy.
+    effect(() => {
+      const post = this.selectedPost();
+      if (!post) return;
+
+      const path = `/blog/${post.slug}`;
+      this._seo.apply({
+        title: `${post.title} | Nomacoda`,
+        description: post.excerpt,
+        path,
+        image: post.imageUrl || undefined,
+        type: 'article',
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: post.title,
+          description: post.excerpt,
+          datePublished: post.publishedAt.toISOString(),
+          inLanguage: this.currentLang(),
+          url: SITE_URL + path,
+          ...(post.imageUrl && { image: post.imageUrl }),
+          author: { '@type': 'Person', name: 'Diego Carneiro' }
+        }
+      });
+    });
+  }
 
   async ngOnInit() {
     await this._sanityService.loadPosts();

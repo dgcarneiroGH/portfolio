@@ -16,7 +16,6 @@ import {
   provideRouter,
   RouteReuseStrategy,
   TitleStrategy,
-  withHashLocation,
   withInMemoryScrolling,
   withViewTransitions
 } from '@angular/router';
@@ -67,7 +66,6 @@ bootstrapApplication(AppComponent, {
     { provide: RouteReuseStrategy, useClass: OnePagerReuseStrategy },
     provideRouter(
       routes,
-      withHashLocation(),
       withViewTransitions({
         onViewTransitionCreated: ({ from, to }) => {
           document.documentElement.classList.toggle(

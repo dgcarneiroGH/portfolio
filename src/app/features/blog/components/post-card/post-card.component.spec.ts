@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Router } from '@angular/router';
+import { provideRouter } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
@@ -18,7 +18,6 @@ registerLocaleData(localeEn, 'en-US');
 describe('PostCardComponent', () => {
   let component: PostCardComponent;
   let fixture: ComponentFixture<PostCardComponent>;
-  let mockRouter: jasmine.SpyObj<Router>;
   let mockSanityService: jasmine.SpyObj<SanityService>;
 
   beforeEach(async () => {
@@ -32,7 +31,6 @@ describe('PostCardComponent', () => {
       .createSpy('width')
       .and.returnValue({ height: mockHeightMethod });
 
-    mockRouter = jasmine.createSpyObj('Router', ['navigate']);
     mockSanityService = jasmine.createSpyObj('SanityService', ['imageBuilder']);
     mockSanityService.imageBuilder.and.returnValue({
       width: mockWidthMethod
@@ -41,7 +39,7 @@ describe('PostCardComponent', () => {
     await TestBed.configureTestingModule({
       imports: [PostCardComponent, TranslateModule.forRoot()],
       providers: [
-        { provide: Router, useValue: mockRouter },
+        provideRouter([]),
         { provide: SanityService, useValue: mockSanityService },
         TranslateService
       ]
@@ -347,41 +345,6 @@ describe('PostCardComponent', () => {
     });
   });
 
-  describe('#navigateToPostDetail', () => {
-    it('should navigate to correct blog post URL', () => {
-      const testSlug = 'my-awesome-post';
-      fixture.componentRef.setInput('slug', testSlug);
-      fixture.detectChanges();
-
-      component.navigateToPostDetail();
-
-      expect(mockRouter.navigate).toHaveBeenCalledWith([
-        '/blog/my-awesome-post'
-      ]);
-    });
-
-    it('should handle empty slug', () => {
-      fixture.componentRef.setInput('slug', '');
-      fixture.detectChanges();
-
-      component.navigateToPostDetail();
-
-      expect(mockRouter.navigate).toHaveBeenCalledWith(['/blog/']);
-    });
-
-    it('should handle slug with special characters', () => {
-      const testSlug = 'post-with-special-chars-123';
-      fixture.componentRef.setInput('slug', testSlug);
-      fixture.detectChanges();
-
-      component.navigateToPostDetail();
-
-      expect(mockRouter.navigate).toHaveBeenCalledWith([
-        '/blog/post-with-special-chars-123'
-      ]);
-    });
-  });
-
   describe('#component integration', () => {
     it('should work with all required inputs set', () => {
       const testData = {
@@ -446,11 +409,6 @@ describe('PostCardComponent', () => {
   });
 
   describe('#service dependencies', () => {
-    it('should inject Router service', () => {
-      expect(component['_router']).toBeTruthy();
-      expect(component['_router']).toBe(mockRouter);
-    });
-
     it('should inject SanityService', () => {
       expect(component['_sanityService']).toBeTruthy();
       expect(component['_sanityService']).toBe(mockSanityService);
@@ -491,16 +449,6 @@ describe('PostCardComponent', () => {
       expect(component.date).toBe(pastDate);
     });
 
-    it('should handle slug with unicode characters', () => {
-      const unicodeSlug = 'post-with-áéíóú-characters';
-      fixture.componentRef.setInput('slug', unicodeSlug);
-      fixture.detectChanges();
-
-      component.navigateToPostDetail();
-      expect(mockRouter.navigate).toHaveBeenCalledWith([
-        '/blog/post-with-áéíóú-characters'
-      ]);
-    });
   });
 
   describe('#template rendering', () => {
@@ -541,20 +489,12 @@ describe('PostCardComponent', () => {
       expect(root.classList.contains('post-card--n8n-workflows')).toBe(true);
     });
 
-    it('should navigate when the CTA button is clicked', () => {
+    it('should render the CTA as a crawlable link to the post', () => {
       fixture.componentRef.setInput('slug', 'cta-click-post');
       fixture.detectChanges();
 
-      const cta = fixture.nativeElement.querySelector(
-        '.post-card__cta'
-      ) as HTMLButtonElement;
-      expect(cta).not.toBeNull();
-
-      cta.click();
-
-      expect(mockRouter.navigate).toHaveBeenCalledWith([
-        '/blog/cta-click-post'
-      ]);
+      const cta = fixture.nativeElement.querySelector('a.post-card__cta');
+      expect(cta?.getAttribute('href')).toBe('/blog/cta-click-post');
     });
   });
 

@@ -17,7 +17,7 @@
     "lh:check": "node scripts/lh-check.mjs",
     "assets:optimize": "node scripts/optimize-images.mjs",
     "assets:palettes": "node scripts/generate-palettes.mjs",
-    "postbuild:prod": "node scripts/compress-dist.mjs"
+    "postbuild:prod": "node scripts/generate-sitemap.mjs && node scripts/compress-dist.mjs"
   },
   "private": true,
   "engines": {

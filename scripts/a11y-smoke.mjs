@@ -26,10 +26,7 @@ mkdirSync('a11y-report', { recursive: true });
 let totalViolations = 0;
 
 for (const route of ROUTES) {
-  // La app usa HashLocationStrategy: sin el fragmento # el servidor sirve
-  // index.html con hash vacío y el router resuelve "/" → se auditaría el
-  // one-pager en vez de la ruta pedida.
-  const url = `${BASE}/#${route}`;
+  const url = `${BASE}${route}`;
   console.log(`\nAuditing ${url}`);
   try {
     const out = execSync(`node "${cliPath}" --url "${url}" --exit`, {

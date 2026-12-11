@@ -491,5 +491,51 @@
     "N8N": "N8N",
     "TUTORING": "Tutoring",
     "NOT_FOUND": "Page not found"
+  },
+  "SEO": {
+    "PORTFOLIO": {
+      "TITLE": "Nomacoda | Angular development and n8n automation",
+      "DESCRIPTION": "Freelance front-end developer: Angular migrations, n8n automation for musicians and freelancers, and web development tutoring."
+    },
+    "REVIEWS": {
+      "TITLE": "Client reviews | Nomacoda",
+      "DESCRIPTION": "Freelance front-end developer: Angular migrations, n8n automation for musicians and freelancers, and web development tutoring."
+    },
+    "CONTACT": {
+      "TITLE": "Contact | Nomacoda",
+      "DESCRIPTION": "Freelance front-end developer: Angular migrations, n8n automation for musicians and freelancers, and web development tutoring."
+    },
+    "SUCCESS_CASES": {
+      "TITLE": "Success stories | Nomacoda",
+      "DESCRIPTION": "Freelance front-end developer: Angular migrations, n8n automation for musicians and freelancers, and web development tutoring."
+    },
+    "ABOUT": {
+      "TITLE": "About Diego Carneiro, front-end developer | Nomacoda",
+      "DESCRIPTION": "Who is behind Nomacoda: background and way of working of Diego Carneiro, freelance front-end developer."
+    },
+    "ANGULAR": {
+      "TITLE": "Angular and Sanity migration | Nomacoda",
+      "DESCRIPTION": "Move your website to Angular and Sanity without losing content or SEO. Answer a few questions and see what your project needs."
+    },
+    "N8N": {
+      "TITLE": "n8n automation for freelancers | Nomacoda",
+      "DESCRIPTION": "Custom n8n workflows for backups, syncs and repetitive tasks. Win back hours every week."
+    },
+    "TUTORING": {
+      "TITLE": "Web development tutoring | Nomacoda",
+      "DESCRIPTION": "One-to-one tutoring for web and app development students: architecture, code and final project review."
+    },
+    "BLOG": {
+      "TITLE": "Blog on Angular, n8n and web development | Nomacoda",
+      "DESCRIPTION": "Articles about Angular, n8n automation and mindful web development."
+    },
+    "BLOG_POST": {
+      "TITLE": "Blog article | Nomacoda",
+      "DESCRIPTION": "Article from the Nomacoda blog about web development and automation."
+    },
+    "NOT_FOUND": {
+      "TITLE": "Page not found | Nomacoda",
+      "DESCRIPTION": "The page you are looking for does not exist."
+    }
   }
 }

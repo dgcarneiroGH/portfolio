@@ -40,10 +40,9 @@
     </header>
 
     <footer class="post-card__footer">
-      <button
+      <a
         class="post-card__cta"
-        type="button"
-        (click)="navigateToPostDetail()"
+        [routerLink]="['/blog', slug]"
         [attr.aria-label]="'BLOG.FULL_POST_ARIA' | translate"
       >
         <span class="post-card__cta-text">{{
@@ -65,7 +64,7 @@
             stroke-linejoin="round"
           />
         </svg>
-      </button>
+      </a>
     </footer>
   </div>
 </article>

@@ -47,11 +47,11 @@ export class BlogArticleComponent {
   // Reactiva al post de turno (revisión Task 4b): la instancia del componente
   // se reutiliza al navegar entre artículos (misma ruta, cambia el param), así
   // que leer window.location.href directo divulgaría la url del artículo
-  // anterior. La ruta del app usa withHashLocation → origin + /#/blog/{slug}.
+  // anterior. URL compartida: origin + /blog/{slug}.
   readonly linkedinShareUrl = computed(
     () =>
       'https://www.linkedin.com/sharing/share-offsite/?url=' +
-      encodeURIComponent(`${window.location.origin}/#/blog/${this.post().slug}`)
+      encodeURIComponent(`${window.location.origin}/blog/${this.post().slug}`)
   );
 
   markUseful(): void {
