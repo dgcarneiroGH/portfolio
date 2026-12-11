@@ -578,8 +578,6 @@ p .blast:hover {
   --header-logo-mid: #{palette.$angular-violet};
   --header-index: #{palette.$angular-magenta};
   --header-focus: #{palette.$angular-magenta};
-  --header-pill-hover: #{rgba(palette.$angular-dark, 0.45)};
-  --header-pill-active: #{rgba(palette.$angular-dark, 0.6)};
   --dock-glass: #{rgba(palette.$angular-deep, 0.75)};
   --dock-glow-rgb: #{color.channel(palette.$angular-magenta, "red", $space: rgb)},
     #{color.channel(palette.$angular-magenta, "green", $space: rgb)},
@@ -594,10 +592,6 @@ p .blast:hover {
   --footer-separator: #{palette.$angular-dark};
   --footer-soft: #{rgba(palette.$angular-soft, 0.8)};
   --footer-accent: #{palette.$angular-soft};
-  --lang-label: #{palette.$angular-soft};
-  --lang-panel: #{palette.$angular-dark};
-  --lang-panel-border: #{rgba(palette.$angular-magenta, 0.25)};
-  --lang-item-hover: #{rgba(palette.$angular-dark, 0.55)};
 }
 
 // Tema de servicio para el shell (/n8n) — familia $n8n-* (marca oficial n8n).
@@ -610,8 +604,6 @@ p .blast:hover {
   --header-logo-mid: #{palette.$n8n-pink-light};
   --header-index: #{palette.$n8n-rose};
   --header-focus: #{palette.$n8n-rose};
-  --header-pill-hover: #{rgba(palette.$n8n-dark, 0.45)};
-  --header-pill-active: #{rgba(palette.$n8n-dark, 0.6)};
   --dock-glass: #{rgba(palette.$n8n-deep, 0.75)};
   --dock-glow-rgb: #{color.channel(palette.$n8n-rose, "red", $space: rgb)},
     #{color.channel(palette.$n8n-rose, "green", $space: rgb)},
@@ -626,10 +618,6 @@ p .blast:hover {
   --footer-separator: #{palette.$n8n-dark};
   --footer-soft: #{rgba(palette.$n8n-pink-light, 0.8)};
   --footer-accent: #{palette.$n8n-pink-light};
-  --lang-label: #{palette.$n8n-pink-light};
-  --lang-panel: #{palette.$n8n-dark};
-  --lang-panel-border: #{rgba(palette.$n8n-rose, 0.25)};
-  --lang-item-hover: #{rgba(palette.$n8n-dark, 0.55)};
 }
 
 // Tema de servicio para el shell (/tutoring) — familia $discord-* (marca Discord).
@@ -646,8 +634,6 @@ p .blast:hover {
   --header-logo-mid: #{palette.$discord-link};
   --header-index: #{palette.$discord-blurple};
   --header-focus: #{palette.$discord-blurple};
-  --header-pill-hover: #{rgba(palette.$discord-panel, 0.45)};
-  --header-pill-active: #{rgba(palette.$discord-panel, 0.6)};
   --dock-glass: #{rgba(palette.$discord-bg, 0.75)};
   --dock-glow-rgb: #{color.channel(palette.$discord-blurple, "red", $space: rgb)},
     #{color.channel(palette.$discord-blurple, "green", $space: rgb)},
@@ -662,9 +648,5 @@ p .blast:hover {
   --footer-separator: #{palette.$discord-panel};
   --footer-soft: #{rgba(palette.$discord-link, 0.8)};
   --footer-accent: #{palette.$discord-link};
-  --lang-label: #{palette.$discord-link};
-  --lang-panel: #{palette.$discord-panel};
-  --lang-panel-border: #{rgba(palette.$discord-blurple, 0.25)};
-  --lang-item-hover: #{rgba(palette.$discord-panel, 0.55)};
 }
 // #endregion

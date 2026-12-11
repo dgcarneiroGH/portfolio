@@ -1,3 +1,4 @@
+@use "sass:color";
 @use "src/styles/_palette" as palette;
 @use "src/styles/_fonts" as fonts;
 @use "src/styles/_elements" as elements;
@@ -133,26 +134,27 @@
   }
 }
 
+// Descompone un token de paleta en sus componentes R, G, B para rgba().
+@mixin service-accent($color) {
+  --service-accent-rgb: #{color.channel($color, "red", $space: rgb)},
+  #{color.channel($color, "green", $space: rgb)},
+  #{color.channel($color, "blue", $space: rgb)};
+}
+
 // Acento por tecnología: la plantilla aplica siempre una variante, y los
 // iconos de cada tarjeta derivan de la misma variable.
 .services-card--angular {
-  --service-accent-rgb: #{red(palette.$angular-magenta)},
-  #{green(palette.$angular-magenta)},
-  #{blue(palette.$angular-magenta)};
+  @include service-accent(palette.$angular-magenta);
 }
 
 .services-card--n8n {
-  --service-accent-rgb: #{red(palette.$n8n-pink)},
-  #{green(palette.$n8n-pink)},
-  #{blue(palette.$n8n-pink)};
+  @include service-accent(palette.$n8n-pink);
 }
 
 .services-card--tutoring {
   // Acento Discord de /tutoring — elección del usuario (2026-11-21), mismo
   // patrón que --n8n: fondo, borde e icono derivan del acento.
-  --service-accent-rgb: #{red(palette.$discord-blurple)},
-  #{green(palette.$discord-blurple)},
-  #{blue(palette.$discord-blurple)};
+  @include service-accent(palette.$discord-blurple);
 }
 
 .services-card-icon {

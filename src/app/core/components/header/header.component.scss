@@ -166,24 +166,33 @@
   gap: 12px;
 }
 
-.status-pill {
+// Base común de las píldoras del header: alto, forma y fondo. El alto va en
+// una custom property para que el botón del lang-selector lo herede.
+.header-pill {
+  --header-pill-height: 36px;
+
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  background: rgba(palette.$surface-pill, 0.8);
-  box-shadow: 0 2px 4px 1px rgba(0, 0, 0, 0.05) inset;
+  height: var(--header-pill-height);
   border-radius: 9999px;
+  background: rgba(palette.$surface-pill, 0.8);
+  @include shadows.shadow-xs;
   @include glass.inner-border(rgba(palette.$green-soft, 0.25));
-  text-decoration: none;
-  cursor: pointer;
   transition:
     background 0.2s ease,
-    outline-color 0.2s ease;
+    outline-color 0.2s ease,
+    box-shadow 0.2s ease;
 
   &:hover {
-    background: var(--header-pill-hover, rgba(palette.$azure-border, 0.45));
+    background: rgba(palette.$azure-border, 0.45);
   }
+}
+
+.status-pill {
+  gap: 8px;
+  padding: 0 12px;
+  text-decoration: none;
+  cursor: pointer;
 
   &.status-pill--unavailable {
     outline-color: rgba(palette.$text-red, 0.3);
@@ -213,31 +222,16 @@
   font-size: 12px;
   font-weight: 600;
   line-height: 16px;
+  white-space: nowrap;
 }
 
 // #endregion
 
 // #region Lang selector integration
+// El padding horizontal lo pone el botón interno: así toda la píldora es clicable.
 .header-lang {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  background: palette.$surface-pill;
-  @include shadows.shadow-xs;
-  border-radius: 9999px;
-  @include glass.inner-border(rgba(palette.$green-soft, 0.3));
-  transition:
-    background 0.2s ease,
-    outline-color 0.2s ease,
-    box-shadow 0.2s ease;
-
-  &:hover {
-    background: var(--header-pill-hover, rgba(palette.$azure-border, 0.45));
-  }
-
   &:has(.container-header.active) {
-    background: var(--header-pill-active, rgba(palette.$azure-border, 0.6));
+    background: rgba(palette.$azure-border, 0.6);
     outline-color: rgba(palette.$green-soft, 0.55);
     box-shadow:
       0 1px 2px rgba(0, 0, 0, 0.05),
@@ -271,6 +265,11 @@
 @media screen and (max-width: 640px) {
   .brand-subtitle {
     display: none;
+  }
+
+  // Target táctil ≥44px
+  .header-pill {
+    --header-pill-height: 44px;
   }
 
   .status-pill {

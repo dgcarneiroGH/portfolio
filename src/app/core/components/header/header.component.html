@@ -49,7 +49,7 @@
 
   <div class="header-actions">
     <a
-      class="status-pill"
+      class="header-pill status-pill"
       [class.status-pill--unavailable]="!isAvailable()"
       routerLink="/contact"
       [attr.aria-label]="(statusKey() | translate) + ' — ' + ('HEADER.STATUS_LINK_ARIA' | translate)"
@@ -57,7 +57,7 @@
       <span class="status-dot" aria-hidden="true"></span>
       <span class="status-text">{{ statusKey() | translate }}</span>
     </a>
-    <div class="header-lang">
+    <div class="header-pill header-lang">
       <app-lang-selector />
     </div>
   </div>
