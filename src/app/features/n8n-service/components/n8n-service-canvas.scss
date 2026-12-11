@@ -26,6 +26,27 @@
   // visible) y la página gana scrollbar horizontal.
   overflow: hidden;
   overflow: clip;
+
+  // Los cables llegan hasta los bordes de la pantalla: el viewport ocupa todo
+  // el ancho de la sección (anulando su padding lateral, mismos valores que
+  // .n8n) y los slides lo reponen, así las tarjetas no cambian de tamaño ni
+  // de posición.
+  @media (min-width: 768px) {
+    --n8n-pad-left: 6rem;
+    --n8n-pad-right: 2rem;
+
+    width: calc(100% + var(--n8n-pad-left) + var(--n8n-pad-right));
+    max-width: none;
+    // 100cqw en los slides: ancho del viewport (un % se resolvería distinto
+    // en el cable que en el slide).
+    container-type: inline-size;
+    margin: 0 calc(-1 * var(--n8n-pad-right)) 0 calc(-1 * var(--n8n-pad-left));
+  }
+
+  @media (min-width: 1024px) {
+    --n8n-pad-left: 4rem;
+    --n8n-pad-right: 4rem;
+  }
 }
 
 .n8n-track {
@@ -48,6 +69,15 @@
   width: 100%;
   flex-shrink: 0;
   min-width: 0;
+
+  // Hueco lateral: padding de la sección + lo que sobra sobre los 62rem de
+  // columna de contenido. Los cables lo invaden con margen negativo.
+  @media (min-width: 768px) {
+    --n8n-spare: max(0px, (100cqw - var(--n8n-pad-left) - var(--n8n-pad-right) - 62rem) / 2);
+
+    padding-left: calc(var(--n8n-pad-left) + var(--n8n-spare));
+    padding-right: calc(var(--n8n-pad-right) + var(--n8n-spare));
+  }
 }
 
 // Cable que separa dos tarjetas: pin (en el borde de la tarjeta) → línea →
@@ -58,7 +88,7 @@
   position: relative;
   display: none;
   align-self: flex-start;
-  flex: 1 1 0;
+  flex: 1 0 var(--n8n-bleed, 0px);
   height: 2px;
   min-width: 0;
   margin-top: var(--n8n-pin-y);
@@ -78,6 +108,21 @@
     border-radius: 50%;
     background: rgba(palette.$n8n-pink-light, 0.6);
     transform: translateY(-50%);
+  }
+
+  // Prolongan el cable por el hueco lateral del slide hasta el borde. La base
+  // compensa el margen negativo (aporta 0 al reparto flex) y sin shrink: así
+  // la tarjeta conserva tamaño y posición aunque el padding sea asimétrico.
+  &--in {
+    --n8n-bleed: calc(var(--n8n-pad-left, 0px) + var(--n8n-spare, 0px));
+
+    margin-left: calc(-1 * var(--n8n-bleed));
+  }
+
+  &--out {
+    --n8n-bleed: calc(var(--n8n-pad-right, 0px) + var(--n8n-spare, 0px));
+
+    margin-right: calc(-1 * var(--n8n-bleed));
   }
 
   &::before {

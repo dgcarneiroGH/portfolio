@@ -13,7 +13,8 @@ import { SocialMediaLinks } from '../../interfaces/sidebar.interface';
 })
 export class SidebarComponent {
   readonly links: readonly SocialMediaLinks[] = SOCIAL_MEDIA_PROFILES;
-  readonly open = signal(true);
+  // En móvil (vertical o apaisado) el dock nace cerrado: no se reserva hueco.
+  readonly open = signal(!window.matchMedia('(max-width: 640px), (max-height: 500px)').matches);
 
   toggle(): void {
     this.open.set(!this.open());

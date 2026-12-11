@@ -91,55 +91,38 @@
   }
 }
 
-.carousel-dots {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.625rem;
-}
-
-.carousel-dot {
-  width: 0.75rem;
-  height: 0.75rem;
-  padding: 0;
-  background: rgba(palette.$azure-border, 0.5);
-  border: none;
-  border-radius: 9999px;
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
-
-  &:hover,
-  &:focus-visible {
-    background: rgba(palette.$azure-border, 0.8);
-  }
-
-  &:focus-visible {
-    outline: 2px solid palette.$focus-blue;
-    outline-offset: 2px;
-  }
-
-  &.is-current {
-    background: palette.$accent-azure;
-    transform: scale(1.25);
-  }
-}
-
-// Target táctil ≥44px en móvil (auditoría responsive M3)
+// Móvil: flechas superpuestas a la tarjeta para que ocupe todo el ancho.
 @media screen and (max-width: 640px) {
-  .carousel-arrow {
-    width: 2.75rem;
-    height: 2.75rem;
+  .success-cases {
+    padding-inline: 0;
   }
 
-  // Zona de tap ampliada sin agrandar el punto visible (WCAG 2.5.5)
-  .carousel-dot {
+  .carousel {
+    padding-inline: 0.75rem;
+  }
+
+  .carousel-main {
     position: relative;
   }
 
-  .carousel-dot::before {
-    content: '';
+  .carousel-arrow {
     position: absolute;
-    inset: -10px;
+    z-index: 2;
+    top: 50%;
+    translate: 0 -50%;
+    opacity: 0.75;
+
+    &:first-child {
+      left: -0.5rem;
+    }
+
+    &:last-child {
+      right: -0.5rem;
+    }
+
+    &:focus-visible {
+      opacity: 1;
+    }
   }
 }
 

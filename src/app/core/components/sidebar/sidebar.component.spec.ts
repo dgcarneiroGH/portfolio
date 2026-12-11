@@ -11,7 +11,12 @@ describe('SidebarComponent', () => {
   let component: SidebarComponent;
   let fixture: ComponentFixture<SidebarComponent>;
 
+  let matchMedia: jasmine.Spy;
+
   beforeEach(async () => {
+    // Viewport de escritorio fijo: la ventana de Karma no decide el estado inicial.
+    matchMedia = spyOn(window, 'matchMedia').and.returnValue({ matches: false } as MediaQueryList);
+
     await TestBed.configureTestingModule({
       imports: [
         SidebarComponent,
@@ -105,6 +110,15 @@ describe('SidebarComponent', () => {
       expect(toggle.getAttribute('aria-expanded')).toBe('true');
       expect(toggle.getAttribute('aria-controls')).toBe('dock-panel');
       expect(toggle.getAttribute('aria-label')).toBeTruthy();
+    });
+
+    it('should start closed on mobile viewports', () => {
+      matchMedia.and.returnValue({ matches: true } as MediaQueryList);
+
+      const mobileFixture = TestBed.createComponent(SidebarComponent);
+
+      expect(mobileFixture.componentInstance.open()).toBe(false);
+      mobileFixture.destroy();
     });
 
     it('should control the panel referenced by aria-controls', () => {

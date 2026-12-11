@@ -167,8 +167,6 @@
     "ALT_PORTAL_CONVOCATORIAS": "Biblioteca de subvenciones Portal de Convocatorias",
     "DETAIL_TECH": "Tecnologías",
     "DETAIL_YEAR": "Año",
-    "DOTS_ARIA": "Ir a un caso concreto",
-    "GOTO_CASE": "Ir al caso {{name}}",
     "NEXT_CASE": "Caso siguiente",
     "PREV_CASE": "Caso anterior",
     "SLIDE_LABEL": "Diapositiva {{current}} de {{total}}: {{name}}",

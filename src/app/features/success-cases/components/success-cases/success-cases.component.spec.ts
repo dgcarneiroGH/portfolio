@@ -18,8 +18,6 @@ const mockLoader = {
         DETAIL_YEAR: 'Año',
         PREV_CASE: 'Caso anterior',
         NEXT_CASE: 'Caso siguiente',
-        GOTO_CASE: 'Ir al caso {{name}}',
-        DOTS_ARIA: 'Ir a un caso concreto',
         SLIDE_LABEL: 'Diapositiva {{current}} de {{total}}: {{name}}'
       }
     })
@@ -92,18 +90,6 @@ describe('SuccessCasesComponent', () => {
     expect(fixture.componentInstance.activeIndex()).toBe(5);
   });
 
-  it('should jump to a case via the dots', () => {
-    fixture.detectChanges();
-    const dots = fixture.debugElement.queryAll(By.css('.carousel-dot'));
-    expect(dots.length).toBe(6);
-    dots[3].nativeElement.click();
-    fixture.detectChanges();
-    expect(fixture.componentInstance.activeIndex()).toBe(3);
-    expect(
-      dots[3].nativeElement.getAttribute('aria-current')
-    ).toBe('true');
-  });
-
   it('should navigate with the keyboard arrows', () => {
     fixture.detectChanges();
     const carousel = fixture.debugElement.query(By.css('.carousel'));
@@ -126,7 +112,8 @@ describe('SuccessCasesComponent', () => {
   });
 
   it('should swipe to the previous case when dragging right beyond the threshold', () => {
-    fixture.componentInstance.goTo(2);
+    fixture.componentInstance.next();
+    fixture.componentInstance.next();
     fixture.detectChanges();
     const viewport = fixture.debugElement.query(By.css('.carousel-viewport'));
     viewport.triggerEventHandler('pointerdown', { clientX: 200 });

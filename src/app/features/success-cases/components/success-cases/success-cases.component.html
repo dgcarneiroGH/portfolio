@@ -48,23 +48,6 @@
       </button>
     </div>
 
-    <div
-      class="carousel-dots"
-      role="group"
-      [attr.aria-label]="'SUCCESS_CASES.DOTS_ARIA' | translate"
-    >
-      @for (successCase of cases(); track successCase.name; let i = $index) {
-        <button
-          class="carousel-dot"
-          type="button"
-          (click)="goTo(i)"
-          [class.is-current]="activeIndex() === i"
-          [attr.aria-current]="activeIndex() === i ? 'true' : null"
-          [attr.aria-label]="'SUCCESS_CASES.GOTO_CASE' | translate: { name: successCase.name }"
-        ></button>
-      }
-    </div>
-
     <!-- Región viva: anuncia el caso activo a lectores de pantalla al navegar. -->
     <p class="sr-only" aria-live="polite">
       {{ 'SUCCESS_CASES.SLIDE_LABEL'

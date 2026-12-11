@@ -13,7 +13,7 @@
   // así que un ancho dependiente del contenido haría que el mensaje de log
   // rotativo (nowrap) redimensionara el panel entero en cada swap → CLS.
   // 620px = extremo alto del rango 560-620px de la spec (E10).
-  width: 620px;
+  width: 38.75rem;
   max-width: 100%;
 
   // E8 · spotlight del puntero: radial de 320px escrito por JS (--mx/--my).
@@ -60,7 +60,7 @@
   // con el redimensionado de la emulación de Lighthouse (y de un resize real)
   // y desplazan el panel entero → CLS medible. A ancho de panel 560-620px el
   // clamp(11px, 0.95vw, 13px) de la spec es visualmente 12.5px constante.
-  font-size: 12.5px;
+  font-size: 0.78125rem;
   line-height: 1.65;
   color: palette.$neutral-100;
 }
@@ -91,8 +91,8 @@
 }
 
 .hcw__dot {
-  width: 10px;
-  height: 10px;
+  width: 0.625rem;
+  height: 0.625rem;
   border-radius: 50%;
 
   &--red {
@@ -134,7 +134,7 @@
 .hcw__code {
   position: relative;
   // Alto máximo fijo (sin dvh): mismo motivo CLS que el font-size de arriba.
-  max-height: 560px;
+  max-height: 35rem;
   padding-block: 0.75rem;
   overflow-y: auto;
   overflow-x: hidden;
@@ -256,7 +256,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  height: 18px;
+  height: 1.125rem;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.2s ease;

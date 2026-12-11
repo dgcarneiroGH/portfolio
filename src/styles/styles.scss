@@ -558,6 +558,21 @@ p .blast:hover {
   }
 }
 
+// Móvil: el dock social nace cerrado y puede solaparse, no se le reserva hueco.
+@media screen and (max-width: 640px), screen and (max-height: 500px) {
+  section {
+    padding-inline: 1.25rem;
+  }
+}
+
+// Pantallas grandes: la raíz crece con el ancho (16px a 1920 → ~21px a 2560);
+// todo lo medido en rem escala con ella.
+@media screen and (min-width: 1920px) {
+  html {
+    font-size: clamp(100%, 0.8334vw, 133.4%);
+  }
+}
+
 //#endregion
 
 

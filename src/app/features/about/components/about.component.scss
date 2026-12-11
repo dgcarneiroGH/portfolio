@@ -99,6 +99,12 @@
   }
 }
 
+@media screen and (max-width: 640px), screen and (max-height: 500px) {
+  .about {
+    padding-inline: 1.25rem;
+  }
+}
+
 @media screen and (max-width: 760px) {
   .about-article {
     gap: 2.5rem;

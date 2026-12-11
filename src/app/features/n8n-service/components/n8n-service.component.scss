@@ -43,19 +43,25 @@
   padding-top: 5.5rem; // Compensa el header fijo (heredado del global)
   padding-right: 1rem;
   padding-bottom: 5.5rem; // Holgura frente al footer fijo (regla AGENTS responsive)
-  padding-left: 6rem; // Despeja el dock social fijo (convención del one-pager)
+  padding-left: 1rem; // Móvil: el dock nace cerrado, sin hueco reservado
 
   @media (min-width: 641px) {
     padding-right: 2rem;
-    // El padding-left se mantiene en 6rem hasta 1024px: el dock social sigue
-    // visible en tablet y con 2rem pisaría la tarjeta (regla AGENTS
-    // responsive: espacio respetado frente a vecinos).
+    // El padding-left es de 6rem hasta 1024px: el dock social nace abierto en
+    // tablet y con 2rem pisaría la tarjeta (regla AGENTS responsive: espacio
+    // respetado frente a vecinos).
+    padding-left: 6rem;
   }
 
   @media (min-width: 1024px) {
     padding-right: 4rem;
     padding-bottom: 6rem;
     padding-left: 4rem;
+  }
+
+  // Apaisado: el dock nace cerrado, sin hueco reservado.
+  @media (max-height: 500px) {
+    padding-left: 2rem;
   }
 }
 

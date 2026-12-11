@@ -49,8 +49,8 @@
 
 .brand-logo {
   position: relative;
-  width: 40px;
-  height: 40px;
+  width: 2.5rem;
+  height: 2.5rem;
   padding: 1.5px;
   background: linear-gradient(135deg,
       palette.$green-soft 0%,
@@ -72,9 +72,9 @@
   border-radius: 10px;
   color: palette.$green-soft;
   font-family: fonts.$mono;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 900;
-  line-height: 20px;
+  line-height: 1.25rem;
   letter-spacing: 0.7px;
   text-align: center;
 }
@@ -88,17 +88,17 @@
 .brand-name {
   color: palette.$text-primary;
   font-family: fonts.$heading;
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 700;
-  line-height: 28px;
+  line-height: 1.75rem;
 }
 
 .brand-subtitle {
   color: palette.$text-secondary;
   font-family: fonts.$mono;
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 400;
-  line-height: 15px;
+  line-height: 0.9375rem;
   letter-spacing: 0.5px;
 }
 
@@ -125,17 +125,17 @@
   .nav-index {
     color: var(--header-index, palette.$accent-blue);
     font-family: fonts.$mono;
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 600;
-    line-height: 16px;
+    line-height: 1rem;
   }
 
   .nav-label {
     color: palette.$text-secondary;
     font-family: fonts.$mono;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 400;
-    line-height: 16px;
+    line-height: 1rem;
     letter-spacing: 0.3px;
     // 5 enlaces: evita que "Sobre mí" / "Contacto" partan en dos líneas en la
     // franja 1025–1280px, donde el espacio con .header-actions es justo.
@@ -169,7 +169,7 @@
 // Base común de las píldoras del header: alto, forma y fondo. El alto va en
 // una custom property para que el botón del lang-selector lo herede.
 .header-pill {
-  --header-pill-height: 36px;
+  --header-pill-height: 2.25rem;
 
   display: flex;
   align-items: center;
@@ -219,9 +219,9 @@
 .status-text {
   color: palette.$green-soft;
   font-family: fonts.$mono;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
-  line-height: 16px;
+  line-height: 1rem;
   white-space: nowrap;
 }
 
@@ -269,7 +269,7 @@
 
   // Target táctil ≥44px
   .header-pill {
-    --header-pill-height: 44px;
+    --header-pill-height: 2.75rem;
   }
 
   .status-pill {

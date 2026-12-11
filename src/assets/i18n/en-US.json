@@ -167,8 +167,6 @@
     "ALT_PORTAL_CONVOCATORIAS": "Call for Proposals Portal Grant Library",
     "DETAIL_TECH": "Technologies",
     "DETAIL_YEAR": "Year",
-    "DOTS_ARIA": "Go to a specific case",
-    "GOTO_CASE": "Go to case {{name}}",
     "NEXT_CASE": "Next case",
     "PREV_CASE": "Previous case",
     "SLIDE_LABEL": "Slide {{current}} of {{total}}: {{name}}",

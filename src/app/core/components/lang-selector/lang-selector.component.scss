@@ -13,7 +13,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    height: var(--header-pill-height, 36px);
+    height: var(--header-pill-height, 2.25rem);
     margin: 0;
     padding: 0 12px;
     border-radius: 9999px;
@@ -51,7 +51,7 @@
     top: calc(100% + 8px);
     right: 0;
     z-index: 10;
-    min-width: 148px;
+    min-width: 9.25rem;
     @include glass.glass-surface(palette.$surface-pill, 6px);
     border: 1px solid rgba(palette.$green-soft, 0.3);
     border-radius: 12px;
@@ -65,9 +65,9 @@
       border-radius: 8px;
       color: palette.$text-secondary;
       font-family: fonts.$mono;
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 600;
-      line-height: 16px;
+      line-height: 1rem;
       letter-spacing: 0.3px;
       cursor: pointer;
       transition:
@@ -87,7 +87,7 @@
 
 .visible {
   opacity: 1;
-  max-height: 500px;
+  max-height: 31.25rem;
 }
 .hidden {
   opacity: 0;

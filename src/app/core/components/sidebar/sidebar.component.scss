@@ -25,8 +25,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
+  width: 2.5rem;
+  height: 2.5rem;
   padding: 0;
   border: 0;
   border-radius: 12px;
@@ -66,7 +66,7 @@ $morph-duration: 0.45s;
 // Abierto: píldora vertical (indicador de agarre)
 .dock__pill {
   width: 4px;
-  height: 12px;
+  height: 0.75rem;
   border-radius: 9999px;
   background: var(--dock-glow, palette.$cyan-glow);
   box-shadow: 0 0 8px rgba(var(--dock-glow-rgb, 0, 242, 254), 0.8);
@@ -75,8 +75,8 @@ $morph-duration: 0.45s;
 // Cerrado: cruz "+" dibujada con dos barras
 .dock__plus {
   position: relative;
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
   opacity: 0;
   transform: scale(0.3) rotate(-135deg);
   visibility: hidden;
@@ -99,13 +99,13 @@ $morph-duration: 0.45s;
   }
 
   &::before {
-    width: 16px;
+    width: 1rem;
     height: 2px;
   }
 
   &::after {
     width: 2px;
-    height: 16px;
+    height: 1rem;
   }
 }
 
@@ -179,8 +179,8 @@ $morph-duration: 0.45s;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 12px;
   color: var(--dock-icon);
   transition: box-shadow 0.2s ease;
@@ -221,8 +221,8 @@ $morph-duration: 0.45s;
 }
 
 .dock__icon {
-  width: 20px;
-  height: 20px;
+  width: 1.25rem;
+  height: 1.25rem;
   fill: currentColor;
   transition: filter 0.2s ease;
 }
@@ -248,7 +248,34 @@ $morph-duration: 0.45s;
 
   .dock__toggle,
   .dock__item {
-    width: 44px;
-    height: 44px;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+// Móvil: abajo a la izquierda, sobre el footer; se despliega hacia arriba.
+@media screen and (max-width: 640px), screen and (max-height: 500px) {
+  .dock {
+    top: auto;
+    bottom: 5.5rem;
+    transform: none;
+    flex-direction: column-reverse;
+  }
+
+  .dock__list {
+    margin: 0 0 14px;
+  }
+
+  .dock__status {
+    display: none;
+  }
+}
+
+// Apaisado: en dos columnas para que quepa abierto.
+@media screen and (max-height: 500px) {
+  .dock__list {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 8px;
   }
 }

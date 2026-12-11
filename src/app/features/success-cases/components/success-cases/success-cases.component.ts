@@ -47,10 +47,6 @@ export class SuccessCasesComponent {
     this._activeIndex.set((this._activeIndex() - 1 + total) % total);
   }
 
-  goTo(index: number): void {
-    this._activeIndex.set(index);
-  }
-
   onPointerDown(event: PointerEvent): void {
     this._pointerStartX = event.clientX;
   }

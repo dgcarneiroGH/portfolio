@@ -139,6 +139,18 @@
 }
 
 //#region Responsive
+@media screen and (max-width: 640px) {
+  .success-case {
+    padding: 1.25rem;
+  }
+
+  // Evita partir palabras del título en tarjetas estrechas.
+  .case-title {
+    font-size: 1.375rem;
+    line-height: 1.75rem;
+  }
+}
+
 @media screen and (min-width: 1024px) {
   .case-header {
     display: grid;

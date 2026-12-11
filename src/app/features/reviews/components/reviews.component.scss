@@ -59,6 +59,12 @@
 }
 
 //#region Responsive
+@media screen and (max-width: 640px) {
+  .reviews-container {
+    padding-inline: 0;
+  }
+}
+
 @media screen and (max-width: 1300px) {
   .reviews-grid {
     columns: 2;
