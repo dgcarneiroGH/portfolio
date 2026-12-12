@@ -683,7 +683,10 @@ export class HeroCodeWindowComponent {
   private _cleanup(): void {
     this._io?.disconnect();
     this._io = null;
-    document.removeEventListener('visibilitychange', this._onVisibilityChange);
+    // Al prerenderizar no hay document y no se llegó a registrar
+    if (typeof document !== 'undefined') {
+      document.removeEventListener('visibilitychange', this._onVisibilityChange);
+    }
 
     const host = this._host.nativeElement;
     host.removeEventListener('pointerenter', this._onSpotEnter);

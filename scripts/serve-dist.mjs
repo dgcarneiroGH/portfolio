@@ -37,7 +37,7 @@ const child = spawn(
     '-c-1',
     '--gzip',
     '--brotli',
-    '-P', `http://127.0.0.1:${PORT}?`,
+    '-P', `http://127.0.0.1:${PORT}/index.csr.html?`,
   ],
   { stdio: 'inherit', shell: process.platform === 'win32' }
 );

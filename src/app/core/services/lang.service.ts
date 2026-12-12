@@ -1,4 +1,5 @@
-import { inject, Injectable, signal, effect } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { inject, Injectable, PLATFORM_ID, signal, effect } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
@@ -6,6 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class LangService {
   private _translate = inject(TranslateService);
+  private _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   private _currentLanguage = signal<string>('es-ES');
 
@@ -18,7 +20,7 @@ export class LangService {
     this._translate.addLangs(this.availableLanguages);
     this._translate.setDefaultLang(this.defaultLang);
 
-    const savedLang = localStorage.getItem('language');
+    const savedLang = this._isBrowser ? localStorage.getItem('language') : null;
     const browserLang = this._translate.getBrowserLang();
 
     let langToUse = this.defaultLang;
@@ -34,7 +36,7 @@ export class LangService {
 
     effect(() => {
       const currentLang = this._currentLanguage();
-      localStorage.setItem('language', currentLang);
+      if (this._isBrowser) localStorage.setItem('language', currentLang);
     });
   }
 

@@ -1,8 +1,11 @@
+import { isPlatformBrowser } from '@angular/common';
+import { SITE_URL } from '../../../../core/services/seo.service';
 import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  PLATFORM_ID,
   inject,
   input,
   linkedSignal
@@ -34,6 +37,7 @@ export class BlogArticleComponent {
   next = input<ProcessedPost | null>(null);
 
   private usefulService = inject(UsefulService);
+  private isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   // linkedSignal: valor inicial derivado del post de turno y reinicio
   // automático si el post cambia (navegación anterior/siguiente, Task 4c).
@@ -41,7 +45,7 @@ export class BlogArticleComponent {
 
   // "Me resultó útil" persistido por artículo en localStorage.
   readonly marked = linkedSignal<boolean>(
-    () => !!localStorage.getItem(USEFUL_STORAGE_PREFIX + this.post().id)
+    () => this.isBrowser && !!localStorage.getItem(USEFUL_STORAGE_PREFIX + this.post().id)
   );
 
   // Reactiva al post de turno (revisión Task 4b): la instancia del componente
@@ -51,7 +55,9 @@ export class BlogArticleComponent {
   readonly linkedinShareUrl = computed(
     () =>
       'https://www.linkedin.com/sharing/share-offsite/?url=' +
-      encodeURIComponent(`${window.location.origin}/blog/${this.post().slug}`)
+      encodeURIComponent(
+        `${this.isBrowser ? window.location.origin : SITE_URL}/blog/${this.post().slug}`
+      )
   );
 
   markUseful(): void {

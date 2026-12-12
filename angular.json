@@ -35,6 +35,8 @@
               "event-source-polyfill"
             ],
             "browser": "src/main.ts",
+            "server": "src/main.server.ts",
+            "outputMode": "static",
             "stylePreprocessorOptions": {
               "includePaths": ["."]
             }

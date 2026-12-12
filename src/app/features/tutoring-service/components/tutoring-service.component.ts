@@ -148,7 +148,8 @@ export class TutoringServiceComponent implements AfterViewChecked {
   ngAfterViewChecked(): void {
     // El scroll vive en afterEveryRender: ngAfterViewChecked solo corre si la
     // vista se refrescó, y durante el tecleo puro Angular 21 la salta.
-    if (this.pendingFocus) {
+    // Al prerenderizar no hay document ni foco que mover
+    if (this.pendingFocus && typeof document !== 'undefined') {
       const input = this.cliInput()?.nativeElement;
       if (input && document.activeElement !== input) input.focus();
       this.pendingFocus = false;

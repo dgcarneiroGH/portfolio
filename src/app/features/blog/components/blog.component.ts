@@ -144,13 +144,14 @@ export class BlogComponent implements OnInit, OnDestroy {
   }
 
   async ngOnInit() {
-    await this._sanityService.loadPosts();
+    // El slug primero: al hidratar, el artículo ya está disponible
     this._routeSubscription = this._activatedRoute.paramMap.subscribe(
       (params) => {
         const slug = params.get('slug');
         this._currentSlug.set(slug);
       }
     );
+    await this._sanityService.loadPosts();
   }
 
   ngOnDestroy() {

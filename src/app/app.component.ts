@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { ChangeDetectionStrategy, Component, PLATFORM_ID, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, NavigationStart, Router, RouterOutlet } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
@@ -32,6 +33,8 @@ export class AppComponent {
   private _langService = inject(LangService);
   private _router = inject(Router);
   private _sectionsNav = inject(SectionsNavService);
+  private _document = inject(DOCUMENT);
+  private _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   isBlogRoute = toSignal(
     this._router.events.pipe(
@@ -48,11 +51,11 @@ export class AppComponent {
     // Scroll nativo del navegador desactivado: el one-pager controla el
     // scroll (deep links, back/forward, spy) y el restoration del router está
     // en 'disabled'. Única fuente de verdad para la posición de scroll.
-    history.scrollRestoration = 'manual';
+    if (this._isBrowser) history.scrollRestoration = 'manual';
 
     // WCAG 3.1.1: Keep <html lang> in sync with the active locale
     effect(() => {
-      document.documentElement.lang = this._langService.currentLanguage();
+      this._document.documentElement.lang = this._langService.currentLanguage();
     });
 
     // Track nav direction for CSS View Transition slide animation
@@ -67,9 +70,9 @@ export class AppComponent {
       const toIdx = routeIndex(curr.url);
       const dir = toIdx > fromIdx ? 'forward' : toIdx < fromIdx ? 'backward' : null;
       if (dir) {
-        document.documentElement.setAttribute('data-slide-dir', dir);
+        this._document.documentElement.setAttribute('data-slide-dir', dir);
       } else {
-        document.documentElement.removeAttribute('data-slide-dir');
+        this._document.documentElement.removeAttribute('data-slide-dir');
       }
     });
 
@@ -88,9 +91,12 @@ export class AppComponent {
       // (p. ej. /angular → familia $angular-*, /n8n → familia $n8n-*). La
       // clase en <html> activa las custom properties definidas en styles.scss.
       const theme = this._router.routerState.snapshot.root.firstChild?.data['theme'] as string | undefined;
-      document.documentElement.classList.toggle('theme-angular', theme === 'angular');
-      document.documentElement.classList.toggle('theme-n8n', theme === 'n8n');
-      document.documentElement.classList.toggle('theme-tutoring', theme === 'tutoring');
+      this._document.documentElement.classList.toggle('theme-angular', theme === 'angular');
+      this._document.documentElement.classList.toggle('theme-n8n', theme === 'n8n');
+      this._document.documentElement.classList.toggle('theme-tutoring', theme === 'tutoring');
+
+      // Lo que sigue es scroll y foco: no existe al prerenderizar.
+      if (!this._isBrowser) return;
 
       const isOnePager = this._sectionsNav.sectionFromUrl(url) !== null;
 

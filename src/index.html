@@ -25,7 +25,7 @@
     <!-- Enlaces antiguos con almohadilla (/#/blog) → ruta real, antes de arrancar Angular -->
     <script>
       if (location.hash.startsWith('#/')) {
-        history.replaceState(null, '', '/' + location.hash.slice(2).replace(/^\/+/, ''));
+        location.replace('/' + location.hash.slice(2).replace(/^\/+/, ''));
       }
     </script>
     <!--

@@ -1,4 +1,15 @@
-import { Injectable, signal, computed } from '@angular/core';
+import { isPlatformServer } from '@angular/common';
+import {
+  Injectable,
+  PLATFORM_ID,
+  PendingTasks,
+  TransferState,
+  computed,
+  inject,
+  makeStateKey,
+  signal
+} from '@angular/core';
+import { Router } from '@angular/router';
 import { toHTML } from '@portabletext/to-html';
 import { createClient, type SanityClient } from '@sanity/client';
 import imageUrlBuilder from '@sanity/image-url';
@@ -37,6 +48,9 @@ interface RawPost {
   usefulCount?: number;
 }
 
+/** Artículos que viajan con el HTML prerenderizado. */
+const POSTS_STATE = makeStateKey<Post[]>('blog-posts');
+
 @Injectable({
   providedIn: 'root'
 })
@@ -57,7 +71,18 @@ export class SanityService {
   hasError = computed(() => this._error() !== null);
   isReady = computed(() => !this._loading() && this._posts().length > 0);
 
+  private _pendingTasks = inject(PendingTasks);
+  private _transferState = inject(TransferState);
+  private _router = inject(Router);
+  private _isServer = isPlatformServer(inject(PLATFORM_ID));
+
   constructor() {
+    // Mismo contenido que el HTML recibido, para hidratarlo sin parpadeo
+    const transferred = this._transferState.get(POSTS_STATE, []);
+    this._posts.set(
+      transferred.map((post) => ({ ...post, publishedAt: new Date(post.publishedAt) }))
+    );
+
     this.client = createClient({
       projectId: environment.sanity.projectId,
       dataset: environment.sanity.dataset,
@@ -127,7 +152,7 @@ export class SanityService {
   //#region GET
 
   async loadCategories(): Promise<void> {
-    this._loading.set(true);
+    this._loading.set(this._posts().length === 0);
     this._error.set(null);
 
     try {
@@ -159,9 +184,13 @@ export class SanityService {
   }
 
   async loadPosts(): Promise<void> {
+    // Retiene el prerenderizado hasta tener los artículos
+    const done = this._pendingTasks.add();
+    // Con artículos ya en pantalla, se refrescan sin mostrar la carga
+    const silent = this._posts().length > 0;
     await this.loadCategories();
 
-    this._loading.set(true);
+    this._loading.set(!silent);
     this._error.set(null);
 
     try {
@@ -205,12 +234,23 @@ export class SanityService {
       }));
 
       this._posts.set(posts);
+      if (this._isServer) this._transferPosts(posts);
     } catch (error) {
       this._error.set(`Error loading posts: ${error}`);
       console.error('Error loading posts:', error);
     } finally {
       this._loading.set(false);
+      done();
     }
+  }
+
+  /** Solo el artículo de la página lleva cuerpo: el resto engordaría el HTML. */
+  private _transferPosts(posts: Post[]): void {
+    const url = this._router.url;
+    this._transferState.set(
+      POSTS_STATE,
+      posts.map((post) => (url === `/blog/${post.slug}` ? post : { ...post, body: { es: [] } }))
+    );
   }
 
   clearError(): void {

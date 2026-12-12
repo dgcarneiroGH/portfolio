@@ -4,10 +4,14 @@ import {
   DestroyRef,
   InjectionToken,
   Injector,
+  PLATFORM_ID,
+  TransferState,
   afterNextRender,
   inject,
+  makeStateKey,
   signal
 } from '@angular/core';
+import { isPlatformServer } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, NavigationSkipped, Router } from '@angular/router';
 import { filter, fromEvent } from 'rxjs';
@@ -39,6 +43,9 @@ export const IDLE_SCHEDULER = new InjectionToken<IdleScheduler>('IDLE_SCHEDULER'
 /** Envoltorios de la plantilla (home incluida). */
 const SECTION_COUNT = 6;
 
+/** Marca que el HTML recibido ya trae todas las secciones. */
+const PRERENDERED = makeStateKey<boolean>('one-pager-prerendered');
+
 /**
  * Página única (one-pager) del portfolio: apila las 5 secciones en orden
  * (home → services → success-cases → reviews → contact) para poder recorrerlas
@@ -48,7 +55,8 @@ const SECTION_COUNT = 6;
  * Montaje progresivo: home se pinta primero y el resto se monta de una en una
  * en tiempos libres, para no bloquear el arranque con una sola tarea larga. Los
  * envoltorios con id existen desde el principio. Si hay que hacer scroll a otra
- * sección (deep link o navegación) se montan todas antes.
+ * sección (deep link o navegación) se montan todas antes. Al prerenderizar (y
+ * al hidratar ese HTML) también van todas, para que estén en el documento.
  *
  * Scroll a sección:
  * - Deep link / primera activación → instantáneo (el usuario pidió ese punto).
@@ -82,6 +90,8 @@ export class SectionsPageComponent {
   protected readonly mounted = signal(1);
 
   private _cancelIdle: (() => void) | null = null;
+  private readonly _isServer = isPlatformServer(inject(PLATFORM_ID));
+  private readonly _transferState = inject(TransferState);
 
   /** La activación inicial (scroll desde la URL) ya se gestionó. */
   private readonly _initialized = signal(false);
@@ -92,17 +102,21 @@ export class SectionsPageComponent {
   /** Secciones que intersectan la banda de detección (35%–45% del viewport). */
   private readonly _visibleSections = new Map<SectionId, boolean>();
 
-  private readonly _observer = new IntersectionObserver(
-    (entries) => this._onIntersection(entries),
-    { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
-  );
+  private _observer?: IntersectionObserver;
 
   constructor() {
     // Deep link: todo montado desde el primer render, para que el scroll caiga
     // en su posición definitiva.
     const target = this._nav.sectionFromUrl(this._router.url);
-    if (target && target !== 'home') {
+    const prerendered = this._transferState.get(PRERENDERED, false);
+    if (this._isServer || prerendered || (target && target !== 'home')) {
       this.mounted.set(SECTION_COUNT);
+    }
+    if (this._isServer) {
+      this._transferState.set(PRERENDERED, true);
+    } else {
+      // Solo vale para la hidratación: después se vuelve al montaje progresivo.
+      this._transferState.remove(PRERENDERED);
     }
 
     afterNextRender(() => {
@@ -117,6 +131,10 @@ export class SectionsPageComponent {
         this._nav.scrollTo(initial, 'auto');
       }
 
+      this._observer = new IntersectionObserver(
+        (entries) => this._onIntersection(entries),
+        { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+      );
       for (const section of SECTIONS) {
         const element = document.getElementById(section.id);
         if (element) {
@@ -142,14 +160,16 @@ export class SectionsPageComponent {
 
     // Back/forward del navegador: popstate se dispara antes de que el router
     // complete la navegación, así el flag ya está listo en NavigationEnd.
-    fromEvent(window, 'popstate')
-      .pipe(takeUntilDestroyed(this._destroyRef))
-      .subscribe(() => {
-        this._popstatePending = true;
-      });
+    if (!this._isServer) {
+      fromEvent(window, 'popstate')
+        .pipe(takeUntilDestroyed(this._destroyRef))
+        .subscribe(() => {
+          this._popstatePending = true;
+        });
+    }
 
     this._destroyRef.onDestroy(() => {
-      this._observer.disconnect();
+      this._observer?.disconnect();
       this._cancelIdle?.();
     });
   }
