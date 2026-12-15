@@ -267,11 +267,59 @@
     display: none;
   }
 
+  // Barra más baja en vertical: menos padding y marca más pequeña.
+  .header {
+    padding: 6px 16px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand-logo {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .brand-logo-inner {
+    font-size: 0.75rem;
+  }
+
+  .brand-name {
+    font-size: 1rem;
+    line-height: 1.25rem;
+  }
+
   // Target táctil ≥44px
   .header-pill {
     --header-pill-height: 2.75rem;
   }
 
+  .status-pill {
+    display: none;
+  }
+}
+
+// Móvil apaisado: sin barra. Solo quedan flotando el logo (enlace al home) y el
+// selector de idioma; el resto del espacio es para el contenido.
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  .header {
+    padding: 8px 12px;
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: none;
+    // La banda no intercepta clics: solo los controles flotantes.
+    pointer-events: none;
+  }
+
+  .brand,
+  .header-pill {
+    pointer-events: auto;
+  }
+
+  .brand-text,
+  .header-nav,
   .status-pill {
     display: none;
   }

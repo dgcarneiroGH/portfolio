@@ -109,9 +109,45 @@
     display: none;
   }
 
+  // Barra más baja en vertical.
+  .footer-bar {
+    padding: 6px 16px;
+  }
+
+  .copyright {
+    font-size: 0.6875rem;
+  }
+
   // Target táctil ≥44px (auditoría responsive M3)
   .blog-btn {
     min-height: 44px;
+    padding: 4px 14px;
+  }
+
+  .blog-btn-label {
+    font-size: 0.8125rem;
+  }
+}
+
+// Móvil apaisado: sin barra. Solo queda flotando el botón de blog/portfolio.
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  .footer-bar {
+    padding: 8px 12px;
+    justify-content: flex-end;
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-top: none;
+    // La banda no intercepta clics: solo el botón flotante.
+    pointer-events: none;
+  }
+
+  .blog-btn {
+    pointer-events: auto;
+  }
+
+  .footer-meta {
+    display: none;
   }
 }
 

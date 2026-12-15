@@ -273,6 +273,11 @@ $morph-duration: 0.45s;
 
 // Apaisado: en dos columnas para que quepa abierto.
 @media screen and (max-height: 500px) {
+  // Apaisado: el footer no ocupa franja (solo flota el botón de blog a la derecha).
+  .dock {
+    bottom: 1rem;
+  }
+
   .dock__list {
     display: grid;
     grid-template-columns: repeat(2, auto);
