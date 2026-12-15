@@ -159,7 +159,8 @@
   }
 
   .contact-container {
-    padding: 1.25rem 1.25rem;
+    // Holgura inferior: el footer fijo (≈57px en móvil) tapaba la base del formulario.
+    padding: 1.25rem 1.25rem 5rem;
 
     .glow {
       &--mint {
