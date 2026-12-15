@@ -55,7 +55,7 @@
     "NOMACODA_LOGO": "Nomacoda - Portfolio logo",
     "TITLE": "Tired of wasting time on repetitive tasks? **Angular and N8N solutions**",
     "SUBTITLE": "that give you back hours every week.",
-    "PARAGRAPH": "Modern <strong><span lang=\"en\">Angular</span></strong> front-end development + <strong><span lang=\"en\">N8N</span></strong> automations for musicians and freelancers who want to focus on what truly matters.",
+    "PARAGRAPH": "Web development with <strong><span lang=\"en\">Angular</span></strong> and automation using <strong><span lang=\"en\">N8N</span></strong> for musicians and freelancers who want to focus on what truly matters.",
     "SKILLS_LABEL": "Skills",
     "SKILLS": {
       "ANGULAR": "Angular",
@@ -98,9 +98,9 @@
   },
   "SERVICES": {
     "TITLE": "**What I do,** in three sentences.",
-    "PARAGRAPH_1": "I migrate websites to Angular with Sanity. I automate with n8n whatever steals your mornings. And I coach DAW/DAM students until their internship makes it to the finish line.",
-    "PARAGRAPH_2": "I work solo: you always talk to me, I analyze your case and tell you what I'd do and what it would cost. If you don't need me, I'll tell you that too.",
-    "PARAGRAPH_3": "Dive into the service that fits you.",
+    "PARAGRAPH_1": "I migrate websites to Angular using Sanity, automate the repetitive tasks that eat up your morning using n8n, and help students in web or mobile application development (DAW/DAM) make it to their final internship project (FCT) submission in one piece.",
+    "PARAGRAPH_2": "I work alone. You speak directly with me; I analyze your case and tell you what I will do and how much it will cost. If you don't need my services, I'll tell you that, too.",
+    "PARAGRAPH_3": "Choose the service that best fits your needs.",
     "CARDS": {
       "ANGULAR_SANITY": {
         "TITLE": "Migrations to Angular + Sanity",
@@ -124,7 +124,7 @@
         "BULLET_1": "Architecture and code, not just something that compiles",
         "BULLET_2": "1-on-1 sessions, your pace, your level",
         "BULLET_3": "Final review before submission",
-        "STAT_LABEL": "Students who followed the plan"
+        "STAT_LABEL": "Students"
       }
     },
     "CTA": "Tell me more"
@@ -260,11 +260,11 @@
   },
   "WIZARD": {
     "TITLE": "Does your business need **Angular?**",
-    "SUBTITLE": "Answer 3 questions in under 1 minute to see which technical solution fits your current infrastructure best.",
+    "SUBTITLE": "Answer a few questions and find the best solution for your specific situation. It will take less than 1 minute.",
     "STEP_COUNTER": "Step {{current}} / 03",
     "WEB": {
       "TITLE": "Does your business have a website?",
-      "DESCRIPTION": "Let's look at your current digital presence to define the best technical and performance strategy.",
+      "DESCRIPTION": "Let's look at your current digital presence to define the best strategy.",
       "YES": "Yes",
       "YES_DESC": "I have an active website",
       "NO": "No",
@@ -296,7 +296,7 @@
       "BAD_TEXT": "You are overpaying for something that could cost you almost nothing. And if you don't keep your environment up to date, your website is an open door.",
       "BAD_TEXT_AMOUNT": "You pay <strong>{{amount}} € a year</strong> for something that could cost you almost nothing. And if you don't keep your environment up to date, your website is an open door.",
       "GOOD_LABEL": "The Angular + Sanity.io solution",
-      "GOOD_TEXT": "Migrating to Angular + Sanity.io: free hosting for the first year, you only pay for the domain (~€12/year). No third-party plugins, real performance and SEO, and your own admin panel.",
+      "GOOD_TEXT": "Migrating to Angular + Sanity.io: free hosting courtesy of Netlify—you only pay for the domain (~€12/year). No third-party plugins, genuine performance and SEO, and your own custom admin panel.",
       "WORK_LABEL": "What I actually do:",
       "BULLET_1": "Migration without losing content or SEO.",
       "BULLET_2": "Content editable from Sanity, without touching code.",
@@ -308,9 +308,9 @@
       "TITLE": "Your website is not on WordPress.",
       "SUBTITLE": "It doesn't need a migration: it needs maintenance.",
       "PLAN_LABEL": "Preservation and technical evolution plan:",
-      "BULLET_1": "Security updates applied and verified.",
-      "BULLET_2": "Backups checked, not taken for granted.",
-      "BULLET_3": "Small changes without opening a ticket.",
+      "BULLET_1": "Security updates.",
+      "BULLET_2": "User experience and interface improvements.",
+      "BULLET_3": "New features for your website.",
       "CTA": "Tell me how many hours you need"
     },
     "RESULT_CREATE": {
@@ -318,7 +318,7 @@
       "TITLE": "You don't have a website.",
       "SUBTITLE": "I'll build it with you from scratch: Angular + Sanity.io, fast, plugin-free and editable by you.",
       "FOUNDATIONS_LABEL": "Foundations of your new project:",
-      "BULLET_1": "Architecture designed for your business, not for a template.",
+      "BULLET_1": "Architecture designed for your business.",
       "BULLET_2": "Content you manage yourself from Sanity.",
       "BULLET_3": "Performance and SEO from day one.",
       "CTA": "I want us to build it"

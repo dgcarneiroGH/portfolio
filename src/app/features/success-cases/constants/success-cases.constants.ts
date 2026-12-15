@@ -9,7 +9,7 @@ export const SUCCESS_CASES: SuccessCase[] = [
     solution: 'SUCCESS_CASES.SOLUTION_PORTAL_CONVOCATORIAS',
     url: 'https://portalconvocatorias.es/',
     altKey: 'SUCCESS_CASES.ALT_PORTAL_CONVOCATORIAS',
-    technologies: ['Angular', 'Notion', 'N8N', 'OpenAI API', 'Hugo']
+    technologies: ['Angular', 'Notion', 'N8N', 'FREELLM API', 'Hugo']
   },
   {
     year: 2025,

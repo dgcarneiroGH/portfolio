@@ -15,31 +15,6 @@
   gap: 0.5rem;
 }
 
-.wizard-result__pill {
-  width: fit-content;
-  @include elements.pill;
-
-  svg {
-    width: 0.875rem;
-    height: 0.875rem;
-  }
-
-  &--migrate {
-    background: rgba(palette.$background-gradient-end, 0.4);
-    color: palette.$angular-soft;
-  }
-
-  &--maintenance {
-    background: rgba(palette.$angular-magenta, 0.2);
-    color: palette.$angular-soft;
-  }
-
-  &--create {
-    background: rgba(palette.$amber-outline, 0.3);
-    color: palette.$amber-glow;
-  }
-}
-
 .wizard-result__subtitle {
   margin: 0;
   font-size: 1.125rem;
