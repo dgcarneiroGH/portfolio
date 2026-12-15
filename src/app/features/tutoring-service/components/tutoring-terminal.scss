@@ -47,6 +47,9 @@
 // ---------- Log ----------
 .tutoring-terminal__log {
   display: grid;
+  // minmax(0, 1fr): sin esto la columna del grid se ensancha al min-content
+  // del banner <pre> y ninguna línea hace wrap (scroll lateral en móvil).
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.35rem;
   align-content: start;
 }
@@ -93,6 +96,7 @@
 
 .tutoring-terminal__part {
   white-space: pre-wrap;
+  overflow-wrap: anywhere; // palabras largas (rutas, comandos): wrap, no scroll
 
   &--accent {
     color: palette.$discord-blurple;
@@ -177,6 +181,15 @@
 // real de la línea de comandos.
 
 // ---------- Responsive (regla AGENTS 2026-11-17) ----------
+// El banner ASCII mide ≈35.2em (62 columnas mono): en móvil se escala con el
+// viewport para que entre entero, sin scroll lateral. 4.25rem = márgenes de la
+// ventana + padding del terminal + scrollbar; nunca por encima del tamaño base.
+@media (max-width: 640px) {
+  .tutoring-terminal__pre {
+    font-size: min(1em, calc((100vw - 4.25rem) / 36));
+  }
+}
+
 @media (min-width: 768px) {
   .tutoring-terminal {
     padding: 1.75rem;

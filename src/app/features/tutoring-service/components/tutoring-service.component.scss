@@ -445,3 +445,25 @@
     white-space: nowrap;
   }
 }
+// Móvil apaisado (alto ≤500px): el chrome decorativo (breadcrumb, tabs, status)
+// se oculta para que el terminal tenga altura útil. Arriba se deja hueco para el
+// logo y el selector de idioma flotantes; abajo, para el dock y el botón de blog.
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  .tutoring {
+    padding-top: 3.5rem;
+  }
+
+  .tutoring-breadcrumb,
+  .tutoring-tabs,
+  .tutoring-status {
+    display: none;
+  }
+
+  .tutoring-window {
+    margin-bottom: 3.5rem;
+  }
+
+  .tutoring-topbar {
+    padding-block: 0.25rem;
+  }
+}
