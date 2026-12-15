@@ -495,7 +495,10 @@ describe('HeroCodeWindowComponent — efectos E4/E5/E6/E7/E8/E9', () => {
   beforeEach(async () => {
     installFakeIO();
     clock = new FakeClock();
-    const s = await setup({ clock });
+    // Entorno fijado (puntero fino + hover): E4 (tooltip) y E8 (spotlight) lo
+    // exigen. Sin esto se lee matchMedia del navegador real, y el Chrome
+    // headless de Linux (CI) no reporta hover ni pointer: fine.
+    const s = await setup({ clock, env: { hover: true, finePointer: true } });
     fixture = s.fixture;
     io = s.io;
   });
