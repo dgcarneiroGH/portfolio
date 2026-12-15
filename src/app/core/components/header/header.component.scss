@@ -318,10 +318,22 @@
     pointer-events: auto;
   }
 
-  .brand-text,
   .header-nav,
   .status-pill {
     display: none;
+  }
+
+  // El texto de la marca se oculta solo visualmente (no display:none): es el
+  // único nombre accesible del enlace al home, el logo NC es aria-hidden.
+  .brand-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
