@@ -32,7 +32,8 @@ import { HighlightTextComponent } from '../../../shared/components/highlight-tex
   styleUrls: [
     './n8n-service.component.scss',
     './n8n-service-canvas.scss',
-    './n8n-service-results.scss'
+    './n8n-service-results.scss',
+    './n8n-service-compact.scss'
   ],
   changeDetection: ChangeDetectionStrategy.OnPush
 })

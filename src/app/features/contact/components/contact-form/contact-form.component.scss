@@ -46,6 +46,12 @@ form {
   }
 }
 
+// Envoltorio de nombre + email: transparente al layout (los campos siguen siendo
+// hijos directos del flex del form) salvo en móvil apaisado, donde pasa a grid.
+.field-row {
+  display: contents;
+}
+
 .field-group {
   @include forms.field-group;
 }
@@ -219,4 +225,58 @@ textarea {
 
 .success-title {
   @include forms.success-title;
+}
+
+// Móvil apaisado: el formulario debe caber en la pantalla. Nombre y email en la
+// misma fila, campos y paddings compactos, pie en una sola fila.
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  :host {
+    padding: 0.75rem 1rem;
+    border-radius: 1.25rem;
+  }
+
+  form {
+    gap: 0.5rem;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    align-items: start;
+  }
+
+  .field-label,
+  .required-mark {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  textarea {
+    height: 3.5rem;
+  }
+
+  .form-footer {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .response-note {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .submit-btn {
+    padding: 0.5rem 1.5rem;
+    font-size: 0.875rem;
+  }
 }

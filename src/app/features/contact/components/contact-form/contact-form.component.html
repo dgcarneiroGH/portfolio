@@ -21,6 +21,8 @@
   </div>
 } @else {
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <!-- Nombre + email: apilados por defecto; en móvil apaisado van en la misma fila. -->
+    <div class="field-row">
     <!-- Name -->
     <div class="field-group">
       <div class="field-head">
@@ -111,6 +113,7 @@
           {{ "FORM.EMAIL_ERROR" | translate }}
         </div>
       }
+    </div>
     </div>
 
     <!-- Message: oculto cuando llega un mensaje preconstruido del wizard de
