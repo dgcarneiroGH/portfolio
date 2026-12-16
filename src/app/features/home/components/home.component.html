@@ -32,19 +32,35 @@
     <div class="showcase">
       <app-code-window />
 
-      <img
-        class="character"
-        src="assets/images/nomacoda/nomacoda_full_transparent-768.avif"
-        srcset="
-          assets/images/nomacoda/nomacoda_full_transparent-512.avif 512w,
-          assets/images/nomacoda/nomacoda_full_transparent-768.avif 768w
-        "
-        sizes="(max-width: 768px) 60vw, 320px"
-        width="768"
-        height="768"
-        decoding="async"
-        [attr.alt]="'HOME.CHARACTER_ALT' | translate"
-      />
+      <div class="character">
+        <img
+          class="character-frame character-frame--idle"
+          src="assets/images/nomacoda/nomacoda_tunning_1-768.avif"
+          srcset="
+            assets/images/nomacoda/nomacoda_tunning_1-512.avif 512w,
+            assets/images/nomacoda/nomacoda_tunning_1-768.avif 768w
+          "
+          sizes="190px"
+          width="768"
+          height="700"
+          decoding="async"
+          [attr.alt]="'HOME.CHARACTER_ALT' | translate"
+        />
+        <img
+          class="character-frame character-frame--hover"
+          src="assets/images/nomacoda/nomacoda_tunning_2-768.avif"
+          srcset="
+            assets/images/nomacoda/nomacoda_tunning_2-512.avif 512w,
+            assets/images/nomacoda/nomacoda_tunning_2-768.avif 768w
+          "
+          sizes="190px"
+          width="768"
+          height="700"
+          decoding="async"
+          alt=""
+          aria-hidden="true"
+        />
+      </div>
     </div>
   </div>
 

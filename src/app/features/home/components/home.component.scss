@@ -122,13 +122,44 @@
 
 .character {
   position: absolute;
-  bottom: -3.5rem;
+  bottom: -2rem;
   right: 0.75rem;
   z-index: 2;
-  width: clamp(9.375rem, 15vw, 13.125rem);
-  height: auto;
+  // Ambos fotogramas ocupan la misma celda: mismo tamaño y posición.
+  display: grid;
+  width: clamp(8.5rem, 13.5vw, 11.875rem);
   filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.45));
   animation: float 5.5s ease-in-out infinite;
+}
+
+// El fotograma entrante aparece antes de que se vaya el saliente, para que el
+// personaje no se transparente a mitad del fundido.
+.character-frame {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.character-frame--idle {
+  transition: opacity 0.25s ease;
+}
+
+.character-frame--hover {
+  opacity: 0;
+  transition: opacity 0.25s ease 0.12s;
+}
+
+.character:hover {
+  .character-frame--idle {
+    opacity: 0;
+    transition-delay: 0.12s;
+  }
+
+  .character-frame--hover {
+    opacity: 1;
+    transition-delay: 0s;
+  }
 }
 
 .home-mountains {

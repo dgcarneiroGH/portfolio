@@ -54,6 +54,40 @@ const JOBS = [
   )
 ];
 
+// Personaje del hero (reposo + hover): ambos fotogramas deben compartir
+// lienzo, escala y posición para que el cambio se lea como un movimiento. El
+// segundo original está dibujado más grande: `scale`/`left`/`top` lo alinean
+// con el primero (calibrado superponiendo piernas y pies). Después se aplica
+// el mismo recorte a los dos.
+const CHARACTER_CANVAS = { width: 1448, height: 1086 };
+const CHARACTER_CROP = { left: 90, top: 0, width: 1192, height: 1086 };
+const CHARACTER_FRAMES = [
+  { name: 'nomacoda_tunning_1', scale: 1, left: 0, top: 0 },
+  { name: 'nomacoda_tunning_2', scale: 0.905, left: 40, top: 100 }
+];
+
+async function buildCharacterFrames() {
+  const dir = 'src/assets/images/nomacoda';
+  for (const { name, scale, left, top } of CHARACTER_FRAMES) {
+    const layer = await sharp(`${dir}/${name}.avif`)
+      .resize({ width: Math.round(CHARACTER_CANVAS.width * scale) })
+      .png()
+      .toBuffer();
+    const aligned = await sharp({
+      create: { ...CHARACTER_CANVAS, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } }
+    })
+      .composite([{ input: layer, left, top }])
+      .png()
+      .toBuffer();
+    const cropped = await sharp(aligned).extract(CHARACTER_CROP).png().toBuffer();
+    for (const w of [512, 768]) {
+      const out = `${dir}/${name}-${w}.avif`;
+      const info = await sharp(cropped).resize({ width: w }).avif({ quality: 60 }).toFile(out);
+      console.log(`${out}: ${info.width}x${info.height} ${Math.round(info.size / 1024)} KiB`);
+    }
+  }
+}
+
 // Banderas del lang-selector: los SVG de flag-icons pesan ~79 KB pero se
 // muestran a 24x18 px. Se rasterizan a 96x72 AVIF (nítido hasta dpr 4, ~1 KB).
 // Fuente: el paquete npm flag-icons (no copiar los SVG a assets: pesan mucho).
@@ -80,6 +114,7 @@ async function run() {
       console.log(`${out}: ${info.width}x${info.height} ${Math.round(info.size / 1024)} KiB`);
     }
   }
+  await buildCharacterFrames();
   for (const flag of FLAG_JOBS) {
     const info = await sharp(flag.in)
       .resize(96, 72, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
