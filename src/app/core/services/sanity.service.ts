@@ -17,7 +17,16 @@ import { environment } from '../../../environments/environment';
 import { Post } from '../../features/blog/models/post.model';
 import { PostCategory } from '../../features/blog/models/category.model';
 import { PostCategoryType } from '../../features/blog/models/blog-filter.model';
+import { Review } from '../../features/reviews/interfaces/review.interface';
 import { BodyContent, SanityImage } from '../models/sanity.models';
+
+/** Fila cruda de GROQ de la proyección de reseñas (loadReviews). */
+interface RawReview {
+  name?: string;
+  message: string;
+  rating: number;
+  projectDescription?: string;
+}
 
 /** Fuente de imagen que acepta el builder de Sanity (según su API). */
 type ImageBuilderSource = Parameters<
@@ -51,6 +60,9 @@ interface RawPost {
 /** Artículos que viajan con el HTML prerenderizado. */
 const POSTS_STATE = makeStateKey<Post[]>('blog-posts');
 
+/** Reseñas que viajan con el HTML prerenderizado. */
+const REVIEWS_STATE = makeStateKey<Review[]>('reviews');
+
 @Injectable({
   providedIn: 'root'
 })
@@ -62,7 +74,9 @@ export class SanityService {
   private _categories = signal<PostCategory[]>([]);
   private _loading = signal(false);
   private _error = signal<string | null>(null);
+  private _reviews = signal<Review[]>([]);
 
+  reviews = this._reviews.asReadonly();
   posts = this._posts.asReadonly();
   loading = this._loading.asReadonly();
   error = this._error.asReadonly();
@@ -82,6 +96,8 @@ export class SanityService {
     this._posts.set(
       transferred.map((post) => ({ ...post, publishedAt: new Date(post.publishedAt) }))
     );
+
+    this._reviews.set(this._transferState.get(REVIEWS_STATE, []));
 
     this.client = createClient({
       projectId: environment.sanity.projectId,
@@ -240,6 +256,39 @@ export class SanityService {
       console.error('Error loading posts:', error);
     } finally {
       this._loading.set(false);
+      done();
+    }
+  }
+
+  /**
+   * Reseñas publicadas (los borradores del formulario quedan fuera). `project`
+   * es interno y no se pide. Usa el cliente directamente: un fallo aquí no debe
+   * marcar el `error` compartido, que es el que muestra el blog.
+   */
+  async loadReviews(): Promise<void> {
+    const done = this._pendingTasks.add();
+
+    try {
+      const query = `*[_type == "review" && !(_id in path("drafts.**")) && defined(message) && defined(rating)] | order(coalesce(createdAt, _createdAt) desc){
+        name,
+        message,
+        rating,
+        projectDescription
+      }`;
+
+      const raw = await this.client.fetch<RawReview[]>(query, {});
+      const reviews: Review[] = raw.map((review) => ({
+        fullName: review.name || 'Anónimo',
+        message: review.message,
+        rating: review.rating,
+        ...(review.projectDescription && { role: review.projectDescription })
+      }));
+
+      this._reviews.set(reviews);
+      if (this._isServer) this._transferState.set(REVIEWS_STATE, reviews);
+    } catch (error) {
+      console.error('Error loading reviews:', error);
+    } finally {
       done();
     }
   }

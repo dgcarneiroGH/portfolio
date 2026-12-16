@@ -1,6 +1,6 @@
 @if (reviews().length > 0) {
-  <section class="reviews">
-    <h2 class="sr-only">{{ "ROUTE.REVIEWS" | translate }}</h2>
+  <section class="reviews" aria-labelledby="reviews-title">
+    <h2 class="reviews-title" id="reviews-title"><app-highlight-text [text]="'REVIEWS.SECTION_TITLE' | translate" /></h2>
 
     <div class="reviews-container">
       @if (view() === "list") {

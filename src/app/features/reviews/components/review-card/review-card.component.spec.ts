@@ -65,6 +65,48 @@ describe('ReviewCardComponent', () => {
     expect(el.querySelector('.card-footer')).toBeFalsy();
   });
 
+  describe('recorte del texto', () => {
+    const longMessage = Array(120).fill('palabra').join(' ');
+
+    const render = (message: string) => {
+      const el: HTMLElement = fixture.nativeElement;
+      el.style.width = '300px';
+      // Sin animación: el estado final se comprueba de forma síncrona.
+      spyOn(window, 'matchMedia').and.returnValue({ matches: true } as MediaQueryList);
+      fixture.componentRef.setInput('review', { ...mockReview, message });
+      fixture.detectChanges();
+      component.measure();
+      fixture.detectChanges();
+      return el;
+    };
+
+    it('no muestra el botón si el texto cabe en 4 líneas', () => {
+      const el = render('Gran trabajo.');
+      expect(el.querySelector('.read-more')).toBeFalsy();
+    });
+
+    it('muestra el botón, colapsado, si el texto supera las 4 líneas', () => {
+      const el = render(longMessage);
+      expect(el.querySelector('.read-more')?.getAttribute('aria-expanded')).toBe('false');
+      expect(el.querySelector('.message')?.classList).toContain('is-clamped');
+    });
+
+    it('despliega al hacer clic y vuelve a recortar con el segundo', () => {
+      const el = render(longMessage);
+      const button = el.querySelector<HTMLButtonElement>('.read-more')!;
+
+      button.click();
+      fixture.detectChanges();
+      expect(button.getAttribute('aria-expanded')).toBe('true');
+      expect(el.querySelector('.message')?.classList).not.toContain('is-clamped');
+
+      button.click();
+      fixture.detectChanges();
+      expect(button.getAttribute('aria-expanded')).toBe('false');
+      expect(el.querySelector('.message')?.classList).toContain('is-clamped');
+    });
+  });
+
   it('should light stars according to rating', () => {
     const stars = fixture.nativeElement.querySelectorAll('.star');
     expect(stars.length).toBe(5);

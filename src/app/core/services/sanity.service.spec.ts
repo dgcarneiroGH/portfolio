@@ -72,6 +72,36 @@ describe('SanityService', () => {
     });
   });
 
+  describe('#loadReviews', () => {
+    it('mapea las reseñas publicadas, con la descripción del proyecto como subtexto', async () => {
+      const fetchSpy = jasmine.createSpy('fetch').and.resolveTo([
+        { name: 'Ana', message: 'Genial', rating: 5, projectDescription: 'Web en Angular' },
+        { message: 'Bien', rating: 4 }
+      ]);
+      internals(service).client = { fetch: fetchSpy };
+
+      await service.loadReviews();
+
+      expect(service.reviews()).toEqual([
+        { fullName: 'Ana', message: 'Genial', rating: 5, role: 'Web en Angular' },
+        { fullName: 'Anónimo', message: 'Bien', rating: 4 }
+      ]);
+      const query = fetchSpy.calls.mostRecent().args[0] as string;
+      expect(query).toContain('!(_id in path("drafts.**"))');
+      expect(query).not.toMatch(/\bproject\b/);
+    });
+
+    it('un fallo no toca el error compartido con el blog', async () => {
+      spyOn(console, 'error');
+      internals(service).client = mockErrorClient;
+
+      await service.loadReviews();
+
+      expect(service.reviews()).toEqual([]);
+      expect(service.error()).toBeNull();
+    });
+  });
+
   describe('#clearError', () => {
     it('should set error signal to null', () => {
       service.clearError();

@@ -251,7 +251,10 @@
     "STAR_ARIA": "{{count}} stars",
     "RATING_ARIA": "Rating: {{count}} out of 5 stars",
     "LEAVE_REVIEW": "Leave a review",
-    "BACK_TO_REVIEWS": "Back to reviews"
+    "BACK_TO_REVIEWS": "Back to reviews",
+    "SECTION_TITLE": "Reviews",
+    "READ_MORE": "Read full review",
+    "READ_LESS": "Show less"
   },
   "ERROR_404": {
     "TITLE": "Oops! It seems that path doesn't exist",

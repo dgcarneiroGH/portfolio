@@ -1,7 +1,10 @@
+import { signal, WritableSignal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
+import { SanityService } from '../../../core/services/sanity.service';
+import { Review } from '../interfaces/review.interface';
 import { ReviewsService } from '../services/reviews.service';
 import { ReviewCardComponent } from './review-card/review-card.component';
 import { ReviewsFormComponent } from './reviews-form/reviews-form.component';
@@ -10,13 +13,13 @@ import { ReviewsComponent } from './reviews.component';
 const mockLoader = {
   getTranslation: () =>
     of({
-      'ROUTE.REVIEWS': 'Opiniones',
+      'REVIEWS.SECTION_TITLE': '**Reseñas**',
       'REVIEWS.LEAVE_REVIEW': 'Dejar reseña',
       'REVIEWS.RATING_ARIA': '{{count}} de 5 estrellas'
     })
 };
 
-// Reseñas de prueba: la constante REVIEWS está vacía por defecto y, con el
+// Reseñas de prueba servidas por el SanityService mockeado. Con el
 // listado vacío, el componente no renderiza nada (la sección se oculta).
 const MOCK_REVIEWS = [
   { fullName: 'Ana G.', message: 'Excelente trabajo', rating: 5 },
@@ -27,7 +30,11 @@ describe('ReviewsComponent', () => {
   let component: ReviewsComponent;
   let fixture: ComponentFixture<ReviewsComponent>;
   let reviewsServiceSpy: jasmine.SpyObj<ReviewsService>;
+  let reviews: WritableSignal<Review[]>;
+  let loadReviews: jasmine.Spy;
   beforeEach(async () => {
+    reviews = signal<Review[]>([]);
+    loadReviews = jasmine.createSpy('loadReviews').and.resolveTo();
     reviewsServiceSpy = jasmine.createSpyObj('ReviewsService', ['sendReview']);
     reviewsServiceSpy.sendReview.and.returnValue(of({ success: true }));
 
@@ -36,7 +43,10 @@ describe('ReviewsComponent', () => {
         ReviewsComponent,
         TranslateModule.forRoot({ loader: { provide: TranslateLoader, useValue: mockLoader } })
       ],
-      providers: [{ provide: ReviewsService, useValue: reviewsServiceSpy }]
+      providers: [
+        { provide: ReviewsService, useValue: reviewsServiceSpy },
+        { provide: SanityService, useValue: { reviews, loadReviews } }
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(ReviewsComponent);
@@ -52,9 +62,13 @@ describe('ReviewsComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('pide las reseñas a Sanity al crearse', () => {
+    expect(loadReviews).toHaveBeenCalledTimes(1);
+  });
+
   it('oculta la sección por completo cuando no hay reseñas', () => {
     // Sin reseñas no se renderiza nada: ni header con CTA ni empty state.
-    fixture.componentRef.setInput('reviews', []);
+    reviews.set([]);
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('section.reviews')).toBeFalsy();
@@ -64,7 +78,7 @@ describe('ReviewsComponent', () => {
 
   it('la section raíz no lleva id: el ancla lo pone el envoltorio del one-pager', () => {
     // Con el listado vacío no hay sección: hay que darle reseñas.
-    fixture.componentRef.setInput('reviews', MOCK_REVIEWS);
+    reviews.set(MOCK_REVIEWS);
     fixture.detectChanges();
 
     const rootSection = fixture.nativeElement.querySelector('section.reviews');
@@ -72,9 +86,21 @@ describe('ReviewsComponent', () => {
     expect(rootSection.id).toBe('');
   });
 
+  it('muestra el título visible y etiqueta la sección con él', () => {
+    TestBed.inject(TranslateService).use('es-ES');
+    reviews.set(MOCK_REVIEWS);
+    fixture.detectChanges();
+
+    const title = fixture.nativeElement.querySelector('#reviews-title') as HTMLElement;
+    expect(title.textContent?.trim()).toBe('Reseñas');
+    expect(title.classList).not.toContain('sr-only');
+    expect(
+      fixture.nativeElement.querySelector('section.reviews').getAttribute('aria-labelledby')
+    ).toBe('reviews-title');
+  });
+
   it('should render a review card per provided review', () => {
-    // La constante REVIEWS está vacía por defecto: el listado llega vía input.
-    fixture.componentRef.setInput('reviews', MOCK_REVIEWS);
+    reviews.set(MOCK_REVIEWS);
     fixture.detectChanges();
 
     const cards = fixture.debugElement.queryAll(By.directive(ReviewCardComponent));
@@ -83,7 +109,7 @@ describe('ReviewsComponent', () => {
   });
 
   it('should show the form when the header pill is clicked', () => {
-    fixture.componentRef.setInput('reviews', MOCK_REVIEWS);
+    reviews.set(MOCK_REVIEWS);
     fixture.detectChanges();
 
     const pill = fixture.nativeElement.querySelector('.leave-review-btn') as HTMLButtonElement;
@@ -96,7 +122,7 @@ describe('ReviewsComponent', () => {
   });
 
   it('should return to the list view when the form emits finished', () => {
-    fixture.componentRef.setInput('reviews', MOCK_REVIEWS);
+    reviews.set(MOCK_REVIEWS);
     fixture.detectChanges();
 
     component.openForm();
@@ -115,7 +141,7 @@ describe('ReviewsComponent', () => {
   });
 
   it('should hide the header pill while the form is open', () => {
-    fixture.componentRef.setInput('reviews', MOCK_REVIEWS);
+    reviews.set(MOCK_REVIEWS);
     fixture.detectChanges();
 
     component.openForm();
