@@ -20,59 +20,6 @@ function isValidReview(data: Record<string, unknown>): boolean {
   );
 }
 
-/**
- * Guarda la reseña en Sanity como borrador (se publica a mano desde el Studio).
- * Nunca lanza: cuando se llama, la reseña ya está en Notion y devolver un error
- * haría reintentar al usuario y la duplicaría. El email no se envía: los
- * datasets son públicos.
- */
-async function saveDraftToSanity(data: {
-  fullName?: string | null;
-  message: string;
-  rating: number;
-}): Promise<void> {
-  const token = process.env.SANITY_WRITE_TOKEN?.trim();
-  const dataset = process.env.SANITY_DATASET?.trim();
-
-  if (!token || !dataset) {
-    console.error('Review not saved to Sanity: missing SANITY_WRITE_TOKEN or SANITY_DATASET');
-    return;
-  }
-
-  try {
-    const response = await fetch(
-      `https://a5eryyb2.api.sanity.io/v2025-05-11/data/mutate/${dataset}`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
-        },
-        body: JSON.stringify({
-          mutations: [
-            {
-              create: {
-                _id: `drafts.${crypto.randomUUID()}`,
-                _type: 'review',
-                name: data.fullName?.trim() || 'Anónimo',
-                message: data.message.trim(),
-                rating: data.rating,
-                createdAt: new Date().toISOString()
-              }
-            }
-          ]
-        })
-      }
-    );
-
-    if (!response.ok) {
-      console.error('Sanity review draft failed:', response.status, await response.text());
-    }
-  } catch (error) {
-    console.error('Sanity review draft failed:', error);
-  }
-}
-
 const handler: Handler = async (event, context): Promise<HandlerResponse> => {
   const allowedOrigins = [
     'https://nomacoda.com',
@@ -156,8 +103,6 @@ const handler: Handler = async (event, context): Promise<HandlerResponse> => {
     }
 
     const result = await response.json();
-
-    await saveDraftToSanity(data);
 
     return {
       statusCode: 200,
